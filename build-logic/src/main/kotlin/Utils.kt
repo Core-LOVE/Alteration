@@ -22,13 +22,18 @@ fun Project.propsList(vararg segments: String): List<String> = runCatching {
 }.getOrElse { error("Missing or malformed '${segments.joinToString(".")}' in stonecutter.properties.toml") }
 
 fun Project.env(variable: String): String? {
-	providers.environmentVariable(variable).orNull?.let { return it }
-	return rootProject.file(".env").takeIf { it.exists() }?.let { f ->
-		Properties().apply { f.inputStream().use(::load) }.getProperty(variable)
+	providers.gradleProperty(variable).orNull?.let{return it}
+	providers.environmentVariable(variable).orNull?.let{return it}
+
+	return rootProject.file(".env").takeIf {it.exists()}?.let{f ->
+		Properties().apply{f.inputStream().use(::load)}.getProperty(variable)
 	}
 }
 
-fun Project.envTrue(variable: String): Boolean = env(variable)?.toDefaultLowerCase() == "true"
+fun Project.envTrue(name: String): Boolean = providers.gradleProperty(name)
+	.orElse(providers.environmentVariable(name))
+	.map {it.equals("true", ignoreCase = true)}
+	.getOrElse(false)
 
 fun releaseTypeFromChannelTag(channelTag: String): ReleaseType =
 	ReleaseType.of(channelTag.substringAfter('-').substringBefore('.').ifEmpty { "stable" })
@@ -38,6 +43,15 @@ fun RepositoryHandler.strictMaven(
 ) = exclusiveContent {
 	forRepository { maven(url) { configure() } }
 	filter { groups.forEach(::includeGroup) }
+}
+
+fun Project.isPublishAllowed(projectName: String = name, mcVersion: String = name.substringBefore('-')): Boolean {
+	val allowed = providers.gradleProperty("PUB_VERSIONS")
+		.orElse(providers.environmentVariable("PUB_VERSIONS"))
+		.map{raw -> raw.split(',').map {it.trim()}.filter {it.isNotEmpty()}.toSet()}
+		.getOrElse(emptySet())
+
+	return allowed.isEmpty() || projectName in allowed || mcVersion in allowed
 }
 
 val JSON = Json { prettyPrint = true; encodeDefaults = true; explicitNulls = false }

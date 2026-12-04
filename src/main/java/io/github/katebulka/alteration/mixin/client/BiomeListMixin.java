@@ -13,14 +13,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.stream.Stream;
 
 @Mixin(
-		value = CreateBuffetWorldScreen.BiomeList.class
+		targets = "net.minecraft.client.gui.screens.CreateBuffetWorldScreen$BiomeList"
 )
 public abstract class BiomeListMixin {
-	@WrapOperation(method = "<init>", at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/core/Registry;holders()Ljava/util/stream/Stream;"
-			))
-	private Stream<Holder.Reference<Biome>> alteration$biomes(Registry<Biome> instance, Operation<Stream<Holder.Reference<Biome>>> original) {
-		return original.call(instance).filter(holder -> !holder.is(ModBiomeTags.BUFFER_HIDDEN));
-	}
+//	@WrapOperation(method = "<init>", at = @At(
+//					value = "INVOKE",
+//					target = "Lnet/minecraft/core/Registry;holders()Ljava/util/stream/Stream;"
+//			))
+//	private Stream<Holder.Reference<Biome>> alteration$biomes(Registry<Biome> instance, Operation<Stream<Holder.Reference<Biome>>> original) {
+//		return original.call(instance).filter(holder -> !holder.is(ModBiomeTags.BUFFER_HIDDEN));
+//	}
 }

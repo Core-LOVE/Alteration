@@ -10,22 +10,20 @@ import net.minecraft.sounds.SoundEvent;
 //? fabric {
 
 //?} neoforge {
-import net.neoforged.neoforge.registries.DeferredRegister;
+/*import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.HashMap;
 import java.util.Map;
-//?} forge {
+*///?} forge {
 
 //?}
 
 public class ModRegistry {
 	public static void initializeFabric() {
-		ModSoundEvents.MAP.forEach((id, supplier) -> {
-			Registry.register(BuiltInRegistries.SOUND_EVENT, id, supplier.get());
-		});
-
-		ModAttributes.MAP.forEach((id, supplier) -> {
-			Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id, supplier.get());
-		});
+		ModSoundEvents.MAP.forEach((id, supplier) -> Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id, supplier.get()));
+		ModAttributes.MAP.forEach((id, supplier) -> Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id, supplier.get()));
+		ModBlocks.MAP.forEach((id, supplier) -> Registry.registerForHolder(BuiltInRegistries.BLOCK, id, supplier.get()));
+		ModItems.MAP.forEach((id, supplier) -> Registry.registerForHolder(BuiltInRegistries.ITEM, id, supplier.get()));
+		ModDecorators.MAP.forEach((id, supplier) -> Registry.registerForHolder(BuiltInRegistries.TREE_DECORATOR_TYPE, id, supplier.get()));
 	}
 }

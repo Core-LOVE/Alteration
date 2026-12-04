@@ -1,5 +1,6 @@
 package io.github.katebulka.alteration.mixin.client;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.ModConfig;
@@ -41,8 +42,35 @@ public class GuiMixin {
 	@Unique
 	private static final ResourceLocation alteration$air_empty = ResourceLocation.withDefaultNamespace("hud/air_empty");
 
+	@Unique
+	private static final ResourceLocation alteration$hotbarFont = AlterationMod.id("hotbar");
+
+	//? fabric {
+	@Unique
+	private int alteration$getRightHeight() {
+		LivingEntity mount = this.getPlayerVehicleWithHealth();
+		int max = this.getVehicleMaxHearts(mount);
+
+		if (max > 0) {
+			return 39 + Mth.ceil((double) max / 10.0) * 10;
+		}
+
+		return 49;
+	}
+
 	@Shadow
+	private LivingEntity getPlayerVehicleWithHealth() {
+		throw new AssertionError();
+	}
+
+	@Shadow
+	private int getVehicleMaxHearts(LivingEntity entity) {
+		throw new AssertionError();
+	}
+	//?} else {
+	/*@Shadow
 	public int rightHeight;
+	*///?}
 
 	@Shadow
 	@Final
@@ -56,18 +84,6 @@ public class GuiMixin {
 	@Final
 	private Minecraft minecraft;
 
-	@Unique
-	private int alteration$lastBubblePopSoundPlayed;
-
-	@Unique
-	private int alteration$prevHealth = -1;
-
-	@Shadow
-	private int lastHealth;
-
-	@Shadow
-	private long healthBlinkTime;
-
 	@Shadow
 	private int tickCount;
 
@@ -76,10 +92,31 @@ public class GuiMixin {
 		throw new AssertionError();
 	}
 
+	@Shadow
+	public Font getFont() {
+		throw new AssertionError();
+	}
+
+	@Unique
+	private int alteration$lastBubblePopSoundPlayed;
+
+	@Unique
+	private int alteration$prevHealth = -1;
+
 	@Unique
 	private int alteration$lastHealSoundTick = -1000;
 
-	@Inject(method = "renderHealthLevel", at = @At("HEAD"))
+	@Unique
+	private final float[] alteration$slotScales = new float[9];
+
+	@Unique
+	private boolean alteration$scalesInitialized = false;
+
+	//? fabric {
+	@Inject(method = "renderPlayerHealth", at = @At("HEAD"))
+	 //?} else {
+	//@Inject(method = "renderHealthLevel", at = @At("HEAD"))
+			//?}
 	private void alteration$renderHealthLevel(GuiGraphics guiGraphics, CallbackInfo ci) {
 		if (!ModConfig.INSTANCE.playHealSound) {
 			return;
@@ -98,13 +135,41 @@ public class GuiMixin {
 		alteration$prevHealth = hp;
 	}
 
+	//? fabric {
+	@Inject(method = "renderPlayerHealth", at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/player/Player;getMaxAirSupply()I"))
+	private void alteration$renderAirBubblesFabric(GuiGraphics g, CallbackInfo ci) {
+		if (!ModConfig.INSTANCE.renderEmptyBubbles && !ModConfig.INSTANCE.playUiBubblePop && !ModConfig.INSTANCE.playUiBubblePopOutside) {
+			return;
+		}
 
-	@Inject(method = "renderAirLevel", at = @At("HEAD"), cancellable = true)
+		this.alteration$renderAirBubbles(g);
+	}
+
+	@WrapWithCondition(method = "renderPlayerHealth",at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V"))
+	private boolean alteration$renderPlayerHealthHide(GuiGraphics instance, ResourceLocation sprite, int x, int y, int width, int height) {
+		if (!ModConfig.INSTANCE.renderEmptyBubbles && !ModConfig.INSTANCE.playUiBubblePop && !ModConfig.INSTANCE.playUiBubblePopOutside) {
+			return true;
+		}
+
+		return !sprite.equals(AIR_SPRITE) && !sprite.equals(AIR_BURSTING_SPRITE);
+	}
+
+	//?} else {
+	/*@Inject(method = "renderAirLevel", at = @At("HEAD"), cancellable = true)
 	private void alteration$renderAirBubbles(GuiGraphics g, CallbackInfo ci) {
 		if (!ModConfig.INSTANCE.renderEmptyBubbles && !ModConfig.INSTANCE.playUiBubblePop && !ModConfig.INSTANCE.playUiBubblePopOutside) {
 			return;
 		}
 
+		this.alteration$renderAirBubbles(g);
+		ci.cancel();
+	}
+	*///?}
+
+	@Unique
+	private void alteration$renderAirBubbles(GuiGraphics g) {
 		Player player = this.getCameraPlayer();
 
 		if (player == null) {
@@ -112,17 +177,22 @@ public class GuiMixin {
 		}
 
 		int i1 = g.guiWidth() / 2 + 91;
-		this.minecraft.getProfiler().push("air");
+		//? if !fabric {
+		//this.minecraft.getProfiler().push("air");
+		//?}
 		int i3 = player.getMaxAirSupply();
 		int j3 = Math.min(player.getAirSupply(), i3);
 
 		if (player.isEyeInFluid(FluidTags.WATER) || j3 < i3) {
-			int j2 = g.guiHeight() - this.rightHeight;
-			int l3 = Mth.ceil((double)(j3 - 2) * 10.0F / i3);
-			int i4 = Mth.ceil((double)j3 * 10.0F / i3) - l3;
+			//? fabric {
+			int j2 = g.guiHeight() - this.alteration$getRightHeight();
+			 //?} else {
+			//int j2 = g.guiHeight() - this.rightHeight;
+			//?}
+			int l3 = Mth.ceil((double) (j3 - 2) * 10.0F / i3);
+			int i4 = Mth.ceil((double) j3 * 10.0F / i3) - l3;
 
 			RenderSystem.enableBlend();
-
 			g.pose().pushPose();
 
 			if (ModHelper.isModLoaded("raised")) {
@@ -137,28 +207,23 @@ public class GuiMixin {
 				} else if (j4 < l3 + i4) {
 					alteration$playAirBubblePoppedSound(j4, player, j3);
 					g.blitSprite(AIR_BURSTING_SPRITE, x, j2, 9, 9);
-				} else {
-					if (ModConfig.INSTANCE.renderEmptyBubbles) {
-						g.blitSprite(alteration$air_empty, x, j2, 9, 9);
-					}
+				} else if (ModConfig.INSTANCE.renderEmptyBubbles) {
+					g.blitSprite(alteration$air_empty, x, j2, 9, 9);
 				}
 			}
 
 			RenderSystem.disableBlend();
-
 			g.pose().popPose();
 
-			this.rightHeight += 10;
+			//? if !fabric {
+			//this.rightHeight += 10;
+			//?}
 		}
 
-		this.minecraft.getProfiler().pop();
-		ci.cancel();
+		//? if !fabric {
+		//this.minecraft.getProfiler().pop();
+		//?}
 	}
-
-	@Shadow
-	public Font getFont() {
-		throw new AssertionError();
-	};
 
 	@Unique
 	private void alteration$playAirBubblePoppedSound(int i, Player player, int j) {
@@ -181,15 +246,6 @@ public class GuiMixin {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ModSoundEvents.HP_HEAL.get(), 1.0F, 1.0F));
 		alteration$lastHealSoundTick = this.tickCount;
 	}
-
-	@Unique
-	private static final ResourceLocation alteration$hotbarFont = AlterationMod.id("hotbar");
-
-	@Unique
-	private final float[] alteration$slotScales = new float[9];
-
-	@Unique
-	private boolean alteration$scalesInitialized = false;
 
 	@Unique
 	private void alteration$renderHotbarNumber(GuiGraphics gui, DeltaTracker delta, CallbackInfo ci, boolean behind) {
@@ -242,9 +298,7 @@ public class GuiMixin {
 			float step = 1.0F - (float) Math.pow(1.0F - speed, delta.getRealtimeDeltaTicks());
 
 			if ((is_select && ModConfig.INSTANCE.hotbarNumberColorSelected.getAlpha() != 0) || (!is_select && ModConfig.INSTANCE.hotbarNumberColor.getAlpha() != 0)) {
-				Component text = Component.literal(index).withStyle(style -> {
-					return style.withFont(alteration$hotbarFont);
-				});
+				Component text = Component.literal(index).withStyle(style -> style.withFont(alteration$hotbarFont));
 
 				float targetScale = is_select ? ModConfig.INSTANCE.hotbarNumberScaleSelected : ModConfig.INSTANCE.hotbarNumberScale;
 				alteration$slotScales[i] = Mth.lerp(step, alteration$slotScales[i], targetScale);

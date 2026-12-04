@@ -2,10 +2,13 @@
 
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
 import me.modmuss50.mpp.ModPublishExtension
+import me.modmuss50.mpp.PublishModTask
 import org.gradle.api.Project
+import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Property
 import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.assign
+import org.gradle.kotlin.dsl.withType
 
 fun Project.configureMavenPublishing(ctx: Context) {
 	env("PUB_SIGNING_KEY")?.let { extensions.extraProperties["signing.key"] = it }
@@ -57,14 +60,24 @@ fun Project.configureMavenPublishing(ctx: Context) {
 }
 
 fun Project.configureModPublishing(ctx: Context) {
+	val allowed = isPublishAllowed(project.name, ctx.currentMcVersion)
+
+	if (!allowed) {
+		tasks.matching {it.name.startsWith("publish")}.configureEach {enabled = false}
+		return
+	}
+
 	val releaseType = releaseTypeFromChannelTag(ctx.channelTag)
 
 	extensions.configure<ModPublishExtension>("publishMods") {
 		val mrStaging = envTrue("PUB_MODRINTH_STAGING")
+		val modrinthEnabled = envTrue("PUB_MODRINTH_ENABLE")
+		val curseforgeEnabled = envTrue("PUB_CURSEFORGE_ENABLE")
 		val modrinthAccessToken = env("PUB_MODRINTH_TOKEN")
 		val curseforgeAccessToken = env("PUB_CURSEFORGE_TOKEN")
 
 		val githubEnabled = envTrue("PUB_GITHUB_ENABLE")
+
 		if (envTrue("PUB_DRY_RUN") || !envTrue("PUB_MODS_ENABLE")) {
 			dryRun = true
 		}
@@ -73,7 +86,6 @@ fun Project.configureModPublishing(ctx: Context) {
 		val srcJarTask = ctx.extension.sourcesJarTask.flatMap { name -> tasks.named(name).map { it as Jar } }
 
 		file.set(jarTask.flatMap(Jar::getArchiveFile))
-		additionalFiles.from(srcJarTask.flatMap(Jar::getArchiveFile))
 		type = releaseType
 		version = ctx.fullVersion
 		changelog.set(rootProject.file("CHANGELOG.md").readText())
@@ -86,6 +98,7 @@ fun Project.configureModPublishing(ctx: Context) {
 			github {
 				accessToken = env("GITHUB_TOKEN")
 				parent(rootProject.tasks.named("publishGithub"))
+				additionalFiles.from(srcJarTask.flatMap(Jar::getArchiveFile))
 			}
 
 			// The root task creates the release and writes the result file that children read at
@@ -96,9 +109,19 @@ fun Project.configureModPublishing(ctx: Context) {
 			}
 		}
 
-		modrinth(ctx, ctx.publishAdditionalVersions, mrStaging, modrinthAccessToken)
-		if (!mrStaging) curseforge(ctx, ctx.publishAdditionalVersions, curseforgeAccessToken)
+		if (modrinthEnabled) {
+			modrinth(ctx, ctx.publishAdditionalVersions, mrStaging, modrinthAccessToken)
+		}
+
+		if (curseforgeEnabled && !mrStaging) {
+			curseforge(ctx, ctx.publishAdditionalVersions, curseforgeAccessToken)
+		}
 	}
+
+	// if (!allowed) {
+	//	tasks.matching {it.name.startsWith("publish")}.configureEach {enabled = false}
+	//	return
+	// }
 }
 
 private fun ModPublishExtension.modrinth(
@@ -107,7 +130,7 @@ private fun ModPublishExtension.modrinth(
 	if (staging) apiEndpoint = "https://staging-api.modrinth.com/v2"
 
 	environment = ctx.environment
-	projectId = project.env("PUB_MODRINTH_PROJECT_ID")
+	projectId = ctx.modrinthId.takeIf{it.isNotBlank()}
 
 	this.accessToken = accessToken
 	minecraftVersions.addAll(listOf(ctx.currentMcVersion) + additionalVersions)
@@ -127,7 +150,7 @@ private fun ModPublishExtension.modrinth(
 private fun ModPublishExtension.curseforge(
 	ctx: Context, additionalVersions: List<String>, accessToken: String?
 ) = curseforge {
-	projectId = project.env("PUB_CURSEFORGE_PROJECT_ID")
+	projectId = ctx.curseforgeId.takeIf{it.isNotBlank()}
 
 	client = ctx.environmentPhysicalClient
 	server = ctx.environmentPhysicalServer

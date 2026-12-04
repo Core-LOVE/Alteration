@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.neoforge;
 
 //? neoforge {
 
-import io.github.katebulka.alteration.AlterationMod;
+/*import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.platform.Platform;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -81,4 +81,4 @@ public class NeoforgePlatform implements Platform {
 	}
 	//~}
 }
-//?}
+*///?}

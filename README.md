@@ -1,6 +1,7 @@
 # Alteration
 
-<a href='https://neoforged.net/'><img alt="neoforge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/neoforge_vector.svg"></a><br>
+<a href='https://neoforged.net/'><img alt="neoforge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/neoforge_vector.svg"></a> <a href='https://fabricmc.net//'><img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a> <a href='https://fabricmc.net//'><img alt="fabric-api" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/requires/fabric-api_vector.svg"></a><br>
+
 <a href='https://www.curseforge.com/minecraft/mc-mods/alteration'><img alt="curseforge" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/curseforge_vector.svg">
 </a><a href='https://modrinth.com/mod/alteration'><img alt="modrinth" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/modrinth_vector.svg"></a>
 <a href='https://github.com/Core-LOVE/Alteration'><img alt="github" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/github_vector.svg">
@@ -81,6 +82,34 @@ Chains can now suspend falling blocks.
 Bonemeal can now be used to "unstrip" logs.
 
 ![Bonemeal Unstrip Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/unstrip.png)
+
+---
+
+### Hotbar Slot Keybinds
+Now you can see keybinds on your hotbar! Very configurable
+
+![Hotbar Slot Numbers Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/hotbar_keys.png)
+
+---
+
+### Support Block [EXPERIMENTAL]
+Basically a better scaffolding block.
+
+![Support Block Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/support.png)
+
+---
+
+### Redstone Sand Block [EXPERIMENTAL]
+A block that acts like sand but is powered like a block of redstone. 
+
+![Redstone Sand Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/redstone_sand.png)
+
+---
+
+### Accessories slots in Survival/Creative inventory [EXPERIMENTAL]
+Now you can add certain Accessories slots to vanilla inventories! (Requires Accessories mod)
+
+![Redstone Sand Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/accessories.png)
 
 ---
 

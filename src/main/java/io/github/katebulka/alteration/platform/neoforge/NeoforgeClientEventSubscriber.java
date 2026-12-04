@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.neoforge;
 
 //? neoforge {
 
-import io.github.katebulka.alteration.AlterationMod;
+/*import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.client.loader.CandleFlameLoader;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,4 +22,4 @@ public class NeoforgeClientEventSubscriber {
 		event.registerReloadListener(new CandleFlameLoader());
 	}
 }
-//?}
+*///?}

@@ -17,8 +17,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.Tag;
 *///?}
 //? if >=1.21.5 {
-/*import net.minecraft.world.item.component.TooltipDisplay;
- *///?} elif >=1.20.5 {
+//import net.minecraft.world.item.component.TooltipDisplay;
+ //?} elif >=1.20.5 {
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 //?}
 
@@ -44,8 +44,8 @@ public final class ModTooltipsExtras {
 
 	static boolean hidesTooltip(ItemStack stack) {
 		//? if >=1.21.5 {
-		/*return stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).hideTooltip();
-		 *///?} elif >=1.20.5 {
+		//return stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).hideTooltip();
+		 //?} elif >=1.20.5 {
 		return stack.has(DataComponents.HIDE_TOOLTIP);
 		//?} else {
         /*// Before 1.20.5 a tooltip could only be hidden in parts
@@ -57,24 +57,24 @@ public final class ModTooltipsExtras {
 		//? if >=1.20.5 {
 		return shows(stack, DataComponents.DAMAGE);
 		//?} else {
-		/*return true;
-		 *///?}
+		//return true;
+		 //?}
 	}
 
 	static boolean showsModifiers(ItemStack stack) {
 		//? if >=1.20.5 {
 		return shows(stack, DataComponents.ATTRIBUTE_MODIFIERS);
 		//?} else {
-		/*return shows(stack, ItemStack.TooltipPart.MODIFIERS);
-		 *///?}
+		//return shows(stack, ItemStack.TooltipPart.MODIFIERS);
+		 //?}
 	}
 
 	//? if >=1.20.5 {
 	/** Whether the item leaves a component's part of the tooltip visible. */
 	static boolean shows(ItemStack stack, DataComponentType<?> type) {
 		//? if >=1.21.5 {
-		/*return stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).shows(type);
-		 *///?} else {
+		//return stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).shows(type);
+		 //?} else {
 		// Before tooltip_display, stats had their own setting, damage couldn't be hidden, and the rest shared one
 		if (hidesTooltip(stack)) return false;
 		if (type == DataComponents.ATTRIBUTE_MODIFIERS) return stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).showInTooltip();
@@ -88,8 +88,8 @@ public final class ModTooltipsExtras {
         int hidden;
         if (tag != null && tag.contains("HideFlags", Tag.TAG_ANY_NUMERIC)) hidden = tag.getInt("HideFlags");
         //? if forge {
-        /^else hidden = stack.getItem().getDefaultTooltipHideFlags(stack);
-        ^///?} else
+        //else hidden = stack.getItem().getDefaultTooltipHideFlags(stack);
+        //?} else
         else hidden = 0;
         return (hidden & part.getMask()) == 0;
     }

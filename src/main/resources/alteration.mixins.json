@@ -33,6 +33,8 @@
     "cnc.GunpowderBlockMixin"
   ],
   "client": [
+    "accessor.client.ParticleAccessor",
+
     "client.GuiMixin",
     "client.AbstractButtonMixin",
     "client.AbstractSliderButtonMixin",

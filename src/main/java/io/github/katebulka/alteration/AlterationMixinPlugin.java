@@ -10,19 +10,19 @@ import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 //? fabric {
-
+import net.fabricmc.loader.api.FabricLoader;
 //?} neoforge {
-import net.neoforged.fml.loading.FMLLoader;
+//import net.neoforged.fml.loading.FMLLoader;
 //?} forge {
-
+//import net.minecraftforge.fml.loading.FMLLoader;
 //?}
 
 public class AlterationMixinPlugin implements IMixinConfigPlugin {
 	private static boolean isModLoaded(String modId) {
-		//? if fabric {
-		/*return FabricLoader.getInstance().isModLoaded(modId);
-		 *///?} else {
-		return FMLLoader.getLoadingModList().getModFileById(modId) != null;
+		//? fabric {
+		return FabricLoader.getInstance().isModLoaded(modId);
+		//?} else {
+		//return FMLLoader.getLoadingModList().getModFileById(modId) != null;
 		//?}
 	}
 

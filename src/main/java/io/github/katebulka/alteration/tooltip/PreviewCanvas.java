@@ -20,14 +20,14 @@ import java.util.List;
 *///?}
 
 //? if >=26.1 {
-/*import net.minecraft.client.gui.GuiGraphicsExtractor;
- *///?} else {
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
+ //?} else {
 import net.minecraft.client.gui.GuiGraphics;
 //?}
 
 //? if >=1.21.11 {
-/*import net.minecraft.client.model.object.banner.BannerFlagModel;
- *///?} else {
+//import net.minecraft.client.model.object.banner.BannerFlagModel;
+ //?} else {
 import net.minecraft.client.model.geom.ModelPart;
 //?}
 
@@ -82,8 +82,8 @@ public final class PreviewCanvas {
 
 	void text(Font font, FormattedCharSequence text, int x, int y, int argb) {
 		//? if >=26.1 {
-		/*graphics.text(font, text, x, y, argb, false);
-		 *///?} else {
+		//graphics.text(font, text, x, y, argb, false);
+		 //?} else {
 		graphics.drawString(font, text, x, y, argb, false);
 		//?}
 	}
@@ -95,8 +95,8 @@ public final class PreviewCanvas {
 	//? if >=1.20.5 {
 	void map(MapId id, MapItemSavedData data, int x, int y, int size) {
 		//?} else {
-		/*void map(int id, MapItemSavedData data, int x, int y, int size) {
-		 *///?}
+		//void map(int id, MapItemSavedData data, int x, int y, int size) {
+		 //?}
 		//? if >=1.21.11 {
 		/*var state = new net.minecraft.client.renderer.state.MapRenderState();
 		// Only uploads the texture again if the map has changed
@@ -106,7 +106,7 @@ public final class PreviewCanvas {
 		pose.translate(x, y);
 		pose.scale(size / (float) MAP_TEXTURE_SIZE, size / (float) MAP_TEXTURE_SIZE);
 		//? if >=26.1 {
-		graphics.map(state);
+		//graphics.map(state);
 		//?} else {
 		graphics.submitMapRenderState(state);
 		//?}
@@ -127,13 +127,13 @@ public final class PreviewCanvas {
 	//? if >=1.20.5 {
 	void banner(DyeColor base, BannerPatternLayers layers, int x, int y) {
 		//?} else {
-		/*void banner(DyeColor base, List<Pair<Holder<BannerPattern>, DyeColor>> layers, int x, int y) {
-		 *///?}
+		//void banner(DyeColor base, List<Pair<Holder<BannerPattern>, DyeColor>> layers, int x, int y) {
+		 //?}
 		//? if >=26.1 {
-		/*graphics.bannerPattern(flag(), base, layers, x, y, x + BANNER_WIDTH, y + BANNER_HEIGHT);
-		 *///?} elif >=1.21.11 {
-		/*graphics.submitBannerPatternRenderState(flag(), base, layers, x, y, x + BANNER_WIDTH, y + BANNER_HEIGHT);
-		 *///?} else {
+		//graphics.bannerPattern(flag(), base, layers, x, y, x + BANNER_WIDTH, y + BANNER_HEIGHT);
+		 //?} elif >=1.21.11 {
+		//graphics.submitBannerPatternRenderState(flag(), base, layers, x, y, x + BANNER_WIDTH, y + BANNER_HEIGHT);
+		 //?} else {
 		ModelPart flag = flag();
 		var pose = graphics.pose();
 		pose.pushPose();
@@ -149,8 +149,8 @@ public final class PreviewCanvas {
 				//? if >=1.20.5 {
 				flag, net.minecraft.client.resources.model.ModelBakery.BANNER_BASE, true, base, layers);
 		//?} else {
-		/*flag, net.minecraft.client.resources.model.ModelBakery.BANNER_BASE, true, layers);
-		 *///?}
+		//flag, net.minecraft.client.resources.model.ModelBakery.BANNER_BASE, true, layers);
+		 //?}
 		pose.popPose();
 		graphics.flush();
 		com.mojang.blaze3d.platform.Lighting.setupFor3DItems();

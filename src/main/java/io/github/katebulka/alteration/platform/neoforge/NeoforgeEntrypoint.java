@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.neoforge;
 
 //? neoforge {
 
-import io.github.katebulka.alteration.AlterationMod;
+/*import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.ModConfig;
 import io.github.katebulka.alteration.registry.ModAttributes;
 import io.github.katebulka.alteration.registry.ModBlocks;
@@ -59,4 +59,4 @@ public class NeoforgeEntrypoint {
 		AlterationMod.onInitialize();
 	}
 }
-//?}
+*///?}

@@ -16,6 +16,8 @@ sources_url = "https://github.com/Core-LOVE/Alteration"
 homepage_url = "https://github.com/Core-LOVE/Alteration"
 issues_url = "https://github.com/Core-LOVE/Alteration/issues"
 discord_url = "https://discord.gg/ubfCZFHGFb"
+modrinth_id = "BTJKyXD8"
+curseforge_id = "1830088"
 dev_jvm_args = [
 	"-XX:+IgnoreUnrecognizedVMOptions",
 	"-XX:+UseZGC",

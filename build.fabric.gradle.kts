@@ -60,8 +60,11 @@ fabricApi {
 
 repositories {
 	mavenCentral()
-	strictMaven("https://maven.terraformersmc.com/", "com.terraformersmc") { name = "TerraformersMC" }
-	strictMaven("https://api.modrinth.com/maven", "maven.modrinth") { name = "Modrinth" }
+	strictMaven("https://api.modrinth.com/maven", "maven.modrinth") {name = "Modrinth"}
+	strictMaven("https://maven.terraformersmc.com/", "com.terraformersmc") {name = "Terraformers"}
+	strictMaven("https://isxander.dev", "dev.isxander") {name = "Xander Maven"}
+	strictMaven("https://caffeinemc.net", "net.caffeinemc") {name = "CaffeineMC"}
+	strictMaven("https://caffeinemc.net", "net.caffeinemc") {name = "CaffeineMC Snapshots"}
 }
 
 configurations.all {
@@ -79,9 +82,41 @@ dependencies {
 				parchment("org.parchmentmc.data:parchment-${prop("deps.parchment")}@zip")
 		})
 	}
+
 	modImplementation("net.fabricmc:fabric-loader:${prop("deps.fabric-loader")}")
+	modImplementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric-api")}")
 	// implementation(libs.moulberry.mixinconstraints)
 	// include(libs.moulberry.mixinconstraints)
-	modImplementation("net.fabricmc.fabric-api:fabric-api:${prop("deps.fabric-api")}")
+
+	compileOnly("com.google.code.findbugs:jsr305:3.0.2")
+
+	compileOnly("io.github.llamalad7:mixinextras-common:${property("mixin_extras_version")}")
+	annotationProcessor("io.github.llamalad7:mixinextras-common:${property("mixin_extras_version")}")
+	implementation(libs.moulberry.mixinconstraints)
+	include(libs.moulberry.mixinconstraints)
+
+	modCompileOnly("com.terraformersmc:modmenu:${prop("deps.modmenu")}")
 	modLocalRuntime("com.terraformersmc:modmenu:${prop("deps.modmenu")}")
+
+//	compileOnly("net.caffeinemc:sodium-fabric-mod:${property("sodium_version")}")
+	modCompileOnly("maven.modrinth:sodium:${property("sodium_version")}")
+	modCompileOnly("maven.modrinth:yacl:${property("yacl_version")}")
+
+	if (sc.current.parsed >= "1.21.1") {
+		modCompileOnly("maven.modrinth:sable:${property("sable_version")}")
+	}
+
+	modCompileOnly("maven.modrinth:supplementaries:${property("supplementaries_version")}")
+	modCompileOnly("maven.modrinth:moonlight:${property("moonlight_version")}")
+	modCompileOnly("maven.modrinth:raised:${property("raised_version")}")
+
+//	modCompileOnly("maven.modrinth:supplementaries-squared:1uYFhgHN")
+
+	if (sc.current.parsed >= "1.20.1") {
+		modCompileOnly("maven.modrinth:accessories:${property("accessories_version")}")
+		modCompileOnly("maven.modrinth:owo-lib:${property("owo_version")}")
+	}
+
+	compileOnly("maven.modrinth:caverns-and-chasms:bVK4SxKp")
+	compileOnly("maven.modrinth:clayworks:4.0.3")
 }

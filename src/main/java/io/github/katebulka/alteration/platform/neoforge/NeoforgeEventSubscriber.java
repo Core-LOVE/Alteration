@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.neoforge;
 
 //? neoforge {
 
-import io.github.katebulka.alteration.event.ExampleEventHandler; // sample_content
+/*import io.github.katebulka.alteration.event.ExampleEventHandler; // sample_content
 import net.minecraft.server.level.ServerPlayer; // sample_content
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,4 +18,4 @@ public class NeoforgeEventSubscriber {
 		} // sample_content
 	} // sample_content
 }
-//?}
+*///?}

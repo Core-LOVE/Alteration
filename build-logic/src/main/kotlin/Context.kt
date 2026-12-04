@@ -20,6 +20,14 @@ class Context(
 		stonecutter.current.version
 	}
 
+	val modrinthId : String by lazy {
+		project.env("PUB_MODRINTH_PROJECT_ID") ?: optional("mod.modrinth_id")
+	}
+
+	val curseforgeId : String by lazy {
+		project.env("PUB_CURSEFORGE_PROJECT_ID") ?: optional("mod.curseforge_id")
+	}
+
 	val modId: String by lazy { require("mod.id") }
 	val modName: String by lazy { require("mod.name") }
 	val modGroup: String by lazy { require("mod.group") }
@@ -89,7 +97,7 @@ class Context(
 	val discordUrl: String by lazy { optional("mod.discord_url") }
 	val issuesUrl: String by lazy { optional("mod.issues_url", "$sourcesUrl/issues") }
 
-	val isSnapshot: Boolean by lazy { !project.envTrue("MOD_IS_RELEASE") }
+	val isSnapshot: Boolean = false
 	val baseVersion: String by lazy { "$modVersion$channelTag" }
 	val snapshotSuffix: String by lazy { if (isSnapshot) "-SNAPSHOT" else "" }
 	val fullVersion: String by lazy { "$baseVersion-${loader.id}+$currentMcVersion$snapshotSuffix" }

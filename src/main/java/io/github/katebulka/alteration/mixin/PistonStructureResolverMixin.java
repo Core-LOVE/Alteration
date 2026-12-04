@@ -35,7 +35,39 @@ public abstract class PistonStructureResolverMixin {
 		return true;
 	}
 
+	//? fabric {
 	@WrapOperation(method = "addBlockLine",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;isSticky(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+	private boolean alteration$stickyChainBlock(BlockState state, Operation<Boolean> original) {
+		boolean og = original.call(state);
+
+		if (!ModConfig.INSTANCE.stickyChains) {
+			return og;
+		}
+
+		return og || state.is(ModBlockTags.STICKY_CHAINS);
+	}
+
+	@WrapOperation(method = "addBlockLine",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;canStickToEachOther(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+	private boolean alteration$addBlockLine(BlockState self, BlockState other, Operation<Boolean> original, BlockPos startPos, Direction stepDir) {
+		if (original.call(self, other)) return true;
+		if (!ModConfig.INSTANCE.stickyChains) return false;
+
+		Direction dir = (stepDir != null) ? stepDir : this.pushDirection.getOpposite();
+		return alteration$canConnect(self, other, dir) || alteration$canConnect(other, self, dir.getOpposite());
+	}
+
+	@WrapOperation(method = "addBranchingBlocks",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;canStickToEachOther(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+	private boolean alteration$addBranchingBlocks(BlockState self, BlockState other, Operation<Boolean> original, BlockPos originPos, @Local Direction branchDir) {
+		if (original.call(self, other)) return true;
+		if (!ModConfig.INSTANCE.stickyChains) return false;
+
+		return alteration$canConnect(self, other, branchDir) || alteration$canConnect(other, self, branchDir.getOpposite());
+	}
+	//?} else {
+	/*@WrapOperation(method = "addBlockLine",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isStickyBlock()Z"))
 	private boolean alteration$stickyChainBlock(BlockState state, Operation<Boolean> original) {
 		boolean og = original.call(state);
@@ -49,7 +81,7 @@ public abstract class PistonStructureResolverMixin {
 
 	@WrapOperation(method = "addBlockLine",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;canStickTo(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private boolean alteration$stickiness(BlockState self, BlockState other, Operation<Boolean> original, BlockPos startPos, Direction stepDir) {
+	private boolean alteration$addBlockLine(BlockState self, BlockState other, Operation<Boolean> original, BlockPos startPos, Direction stepDir) {
 		if (original.call(self, other)) return true;
 		if (!ModConfig.INSTANCE.stickyChains) return false;
 
@@ -59,10 +91,11 @@ public abstract class PistonStructureResolverMixin {
 
 	@WrapOperation(method = "addBranchingBlocks",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;canStickTo(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private boolean alteration$branch(BlockState self, BlockState other, Operation<Boolean> original, BlockPos originPos, @Local Direction branchDir) {
+	private boolean alteration$addBranchingBlocks(BlockState self, BlockState other, Operation<Boolean> original, BlockPos originPos, @Local Direction branchDir) {
 		if (original.call(self, other)) return true;
 		if (!ModConfig.INSTANCE.stickyChains) return false;
 
 		return alteration$canConnect(self, other, branchDir) || alteration$canConnect(other, self, branchDir.getOpposite());
 	}
+	*///?}
 }

@@ -43,8 +43,8 @@ import java.util.ArrayList;
 *///?}
 
 //? if >=26.1 {
-/*import net.minecraft.client.gui.GuiGraphicsExtractor;
- *///?} else {
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
+ //?} else {
 import net.minecraft.client.gui.GuiGraphics;
 //?}
 
@@ -188,8 +188,8 @@ public final class ModTooltips {
 			//? if >=1.20.5 {
 			List<FormattedCharSequence> lines = minecraft.font.split(page, PAGE_TEXT_WIDTH);
 			//?} else {
-			/*List<FormattedCharSequence> lines = minecraft.font.split(pageText(page), PAGE_TEXT_WIDTH);
-			 *///?}
+			//List<FormattedCharSequence> lines = minecraft.font.split(pageText(page), PAGE_TEXT_WIDTH);
+			 //?}
 			splitLines = List.copyOf(lines.subList(0, Math.min(lines.size(), maxLines)));
 			splitPage = page;
 			splitSettings = settings;
@@ -219,8 +219,8 @@ public final class ModTooltips {
 	//? if >=1.20.5 {
 	record MapPreview(MapId id, MapItemSavedData data, int size) implements Preview {
 		//?} else {
-		/*record MapPreview(int id, MapItemSavedData data, int size) implements Preview {
-		 *///?}
+		//record MapPreview(int id, MapItemSavedData data, int size) implements Preview {
+		 //?}
 		private static final int NOT_LOADED_COLOR = 0xFFAAAAAA;
 		private static final Component NOT_LOADED = Component.translatable(AlterationMod.MOD_ID + ".preview.map_not_loaded");
 
@@ -262,8 +262,8 @@ public final class ModTooltips {
 	//? if >=1.20.5 {
 	record BannerPreview(DyeColor base, BannerPatternLayers layers) implements Preview {
 		//?} else {
-		/*record BannerPreview(DyeColor base, List<Pair<Holder<BannerPattern>, DyeColor>> layers) implements Preview {
-		 *///?}
+		//record BannerPreview(DyeColor base, List<Pair<Holder<BannerPattern>, DyeColor>> layers) implements Preview {
+		 //?}
 		@Override
 		public ClientTooltipComponent renderer() {
 			return new Renderer() {
@@ -381,8 +381,8 @@ public final class ModTooltips {
 		//? if >=1.20.5 {
 		private static String[] icon(FireworkExplosion.Shape shape) {
 			//?} else {
-			/*private static String[] icon(FireworkRocketItem.Shape shape) {
-			 *///?}
+			//private static String[] icon(FireworkRocketItem.Shape shape) {
+			 //?}
 			return switch (shape) {
 				case SMALL_BALL -> SMALL_BALL_ICON;
 				case LARGE_BALL -> LARGE_BALL_ICON;

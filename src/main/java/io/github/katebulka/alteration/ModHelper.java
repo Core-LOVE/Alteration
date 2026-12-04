@@ -1,5 +1,6 @@
 package io.github.katebulka.alteration;
 
+import io.github.katebulka.alteration.mixin.accessor.client.ParticleAccessor;
 import io.github.katebulka.alteration.registry.tags.ModBlockTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -8,10 +9,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import java.awt.*;
 import java.nio.file.Path;
 import java.util.Locale;
-
-//? fabric {
-
-//?} neoforge {
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
@@ -22,28 +19,32 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.fml.loading.FMLPaths;
 import org.jetbrains.annotations.Nullable;
-//?} forge {
 
-//?}
+//? fabric {
+import net.fabricmc.loader.api.FabricLoader;
+//?} neoforge {
+/*import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
+*///?} forge {
+/*import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraftforge.fml.loading.FMLPaths;
+*///?}
 
 public class ModHelper {
 	public static boolean isModLoaded(String modId) {
 		//? if fabric {
-		/*return FabricLoader.getInstance().isModLoaded(modId);
-		 *///?} else {
-		return FMLLoader.getLoadingModList().getModFileById(modId) != null;
+		return FabricLoader.getInstance().isModLoaded(modId);
+		 //?} else {
+		//return FMLLoader.getLoadingModList().getModFileById(modId) != null;
 		//?}
 	}
 
 	public static Path getConfigDirectory() {
 		//? if fabric {
-		/*return FabricLoader.getInstance().getConfigDir();
-		 *///?} else {
-		return FMLPaths.CONFIGDIR.get();
+		return FabricLoader.getInstance().getConfigDir();
+		 //?} else {
+		//return FMLPaths.CONFIGDIR.get();
 		//?}
 	}
 
@@ -55,8 +56,8 @@ public class ModHelper {
 		}
 
 		//? if >=1.21.9 {
-		/*return minecraft.hasShiftDown();
-		 *///?} else {
+		//return minecraft.hasShiftDown();
+		 //?} else {
 		return Screen.hasShiftDown();
 		//?}
 	}
@@ -132,8 +133,7 @@ public class ModHelper {
 		if (!ModConfig.INSTANCE.changeGravity || !ModConfig.INSTANCE.gravityAffectParticles) return v;
 
 		if (Minecraft.getInstance().level.dimension() == Level.OVERWORLD) {
-			Vec3 vec = self.getPos();
-			double y = vec.y;
+			double y = ((ParticleAccessor) self).alteration$getY();
 
 			double minY = ModConfig.INSTANCE.changeGravityMinY;
 			double maxY = ModConfig.INSTANCE.changeGravityMaxY;

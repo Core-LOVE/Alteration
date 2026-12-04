@@ -2,8 +2,8 @@ package io.github.katebulka.alteration;
 
 import io.github.katebulka.alteration.compat.RaisedCompat;
 import io.github.katebulka.alteration.platform.Platform;
-import io.github.katebulka.alteration.registry.ModBlockTags;
-import io.github.katebulka.alteration.registry.ModItemTags;
+import io.github.katebulka.alteration.registry.tags.ModBlockTags;
+import io.github.katebulka.alteration.registry.tags.ModItemTags;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,8 +29,6 @@ public class AlterationMod {
 	public static void onInitialize() {
 		ModBlockTags.register();
 		ModItemTags.register();
-
-		ModConfig.load();
 
 		LOGGER.info("Initializing {} on {}", MOD_ID, AlterationMod.xplat().loader());
 		LOGGER.debug("{}: { version: {}; friendly_name: {} }", MOD_ID, MOD_VERSION, MOD_FRIENDLY_NAME);

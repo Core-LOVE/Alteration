@@ -1,15 +1,10 @@
 package io.github.katebulka.alteration.mixin;
 
 import io.github.katebulka.alteration.ModConfig;
-import io.github.katebulka.alteration.registry.ModBlockTags;
+import io.github.katebulka.alteration.registry.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.block.Block;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 

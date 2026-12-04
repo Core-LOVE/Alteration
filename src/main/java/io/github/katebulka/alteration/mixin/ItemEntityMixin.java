@@ -1,8 +1,7 @@
 package io.github.katebulka.alteration.mixin;
 
 import io.github.katebulka.alteration.ModConfig;
-import io.github.katebulka.alteration.registry.ModItemTags;
-import net.minecraft.server.level.ServerLevel;
+import io.github.katebulka.alteration.registry.tags.ModItemTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;

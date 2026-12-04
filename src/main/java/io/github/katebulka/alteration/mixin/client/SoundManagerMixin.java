@@ -1,14 +1,12 @@
 package io.github.katebulka.alteration.mixin.client;
 
 import io.github.katebulka.alteration.ModConfig;
-import io.github.katebulka.alteration.registry.ModBlockTags;
+import io.github.katebulka.alteration.registry.tags.ModBlockTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;

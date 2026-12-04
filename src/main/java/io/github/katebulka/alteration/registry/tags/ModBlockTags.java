@@ -1,4 +1,4 @@
-package io.github.katebulka.alteration.registry;
+package io.github.katebulka.alteration.registry.tags;
 
 import io.github.katebulka.alteration.AlterationMod;
 import net.minecraft.core.registries.Registries;

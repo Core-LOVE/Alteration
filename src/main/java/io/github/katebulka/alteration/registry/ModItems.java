@@ -14,29 +14,24 @@ import java.util.function.Supplier;
 public class ModItems {
 	public static final HashMap<ResourceLocation, Supplier<Item>> MAP = new HashMap<>();
 
-	private static Supplier<Item> registerSimple(String path, Item.Properties properties) {
-		ResourceLocation id = AlterationMod.id(path);
-
-		Supplier<Item> supplier = Suppliers.memoize(() -> {
-			return new Item(properties);
-		});
-
-		MAP.put(id, supplier);
-		return supplier;
+	public static Supplier<Item> registerSimple(String path, Item.Properties properties) {
+		return register(path, () -> new Item(properties));
 	}
 
-	private static Supplier<Item> register(String path, Item item) {
+	public static <T extends Item> Supplier<T> register(String path, Supplier<T> itemSupplier) {
 		ResourceLocation id = AlterationMod.id(path);
+		Supplier<T> memoized = Suppliers.memoize(itemSupplier::get);
 
-		Supplier<Item> supplier = Suppliers.memoize(() -> {
-			return item;
-		});
-
-		MAP.put(id, supplier);
-		return supplier;
+		MAP.put(id, (Supplier<Item>) memoized);
+		return memoized;
 	}
 
-	public static Supplier<Item> registerBlockItem(String path, Block block) {
-		return register(path, new BlockItem(block, new Item.Properties()));
+	public static void registerBlockItem(String path, Supplier<? extends Block> block) {
+		MAP.put(AlterationMod.id(path), () -> new BlockItem(block.get(), new Item.Properties()));
+	}
+
+
+	public static void initialize() {
+
 	}
 }

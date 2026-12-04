@@ -1,15 +1,19 @@
 package io.github.katebulka.alteration.mixin.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.ModConfig;
 import io.github.katebulka.alteration.ModHelper;
 import io.github.katebulka.alteration.compat.RaisedCompat;
 import io.github.katebulka.alteration.registry.ModSoundEvents;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -26,6 +30,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Arrays;
+
+// https://modrinth.com/resourcepack/aseprite-fonts
+// https://modrinth.com/mod/showkeybinds
 @Mixin(
 		value = Gui.class
 )
@@ -147,6 +155,11 @@ public class GuiMixin {
 		ci.cancel();
 	}
 
+	@Shadow
+	public Font getFont() {
+		throw new AssertionError();
+	};
+
 	@Unique
 	private void alteration$playAirBubblePoppedSound(int i, Player player, int j) {
 		if (!ModConfig.INSTANCE.playUiBubblePop) return;
@@ -167,5 +180,112 @@ public class GuiMixin {
 	private void alteration$playHealSound(Player player) {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ModSoundEvents.HP_HEAL.get(), 1.0F, 1.0F));
 		alteration$lastHealSoundTick = this.tickCount;
+	}
+
+	@Unique
+	private static final ResourceLocation alteration$hotbarFont = AlterationMod.id("hotbar");
+
+	@Unique
+	private final float[] alteration$slotScales = new float[9];
+
+	@Unique
+	private boolean alteration$scalesInitialized = false;
+
+	@Unique
+	private void alteration$renderHotbarNumber(GuiGraphics gui, DeltaTracker delta, CallbackInfo ci, boolean behind) {
+		if (!ModConfig.INSTANCE.hotbarNumbers) return;
+
+		if (!alteration$scalesInitialized) {
+			Arrays.fill(alteration$slotScales, ModConfig.INSTANCE.hotbarNumberScale);
+			alteration$scalesInitialized = true;
+		}
+
+		Player player = this.getCameraPlayer();
+
+		if (player == null) {
+			return;
+		}
+
+		int x = gui.guiWidth() / 2;
+		int selected = player.getInventory().selected;
+		Font font = this.getFont();
+
+		if (!behind) {
+			gui.pose().pushPose();
+			gui.pose().translate(0.0F, 0.0F, 200.0F);
+		}
+
+		for (int i = 0; i < 9; i++) {
+			boolean is_select = (i == selected);
+
+			if (!player.getInventory().items.get(i).isEmpty() && ModConfig.INSTANCE.hotbarNumberWhenNoItem) {
+				if (!(is_select && ModConfig.INSTANCE.hotbarNumberSelectedOverride)) {
+					continue;
+				}
+			}
+
+			int slotX = x - 90 + i * 20 + 2;
+			int slotY = gui.guiHeight() - 16 - 3;
+
+			slotX = slotX + ModConfig.INSTANCE.hotbarNumberOffsetX;
+			slotY = slotY + ModConfig.INSTANCE.hotbarNumberOffsetY;
+
+			int color = is_select ? ModConfig.INSTANCE.hotbarNumberColorSelected.getRGB() : ModConfig.INSTANCE.hotbarNumberColor.getRGB();
+
+			String index = String.valueOf(i + 1);
+
+			if (ModConfig.INSTANCE.hotbarNumberHotkeys) {
+				index = this.minecraft.options.keyHotbarSlots[i].getTranslatedKeyMessage().getString();
+			}
+
+			float speed = ModConfig.INSTANCE.hotbarNumberEasing;
+			float step = 1.0F - (float) Math.pow(1.0F - speed, delta.getRealtimeDeltaTicks());
+
+			if ((is_select && ModConfig.INSTANCE.hotbarNumberColorSelected.getAlpha() != 0) || (!is_select && ModConfig.INSTANCE.hotbarNumberColor.getAlpha() != 0)) {
+				Component text = Component.literal(index).withStyle(style -> {
+					return style.withFont(alteration$hotbarFont);
+				});
+
+				float targetScale = is_select ? ModConfig.INSTANCE.hotbarNumberScaleSelected : ModConfig.INSTANCE.hotbarNumberScale;
+				alteration$slotScales[i] = Mth.lerp(step, alteration$slotScales[i], targetScale);
+
+				float scale = alteration$slotScales[i];
+
+				if (!is_select) {
+					scale = ModConfig.INSTANCE.hotbarNumberScale;
+				}
+
+				float ax = Mth.clamp(ModConfig.INSTANCE.hotbarNumberAlignX, 0.0F, 1.0F);
+				float ay = Mth.clamp(ModConfig.INSTANCE.hotbarNumberAlignY, 0.0F, 1.0F);
+
+				float dx = -(16 * ax);
+				float dy = -(16 * ay);
+
+				gui.pose().pushPose();
+				gui.pose().translate(slotX + dx, slotY + dy, 0);
+				gui.pose().scale(scale, scale, 1.0F);
+				gui.pose().translate(-dx, -dy, 0);
+				gui.drawString(font, text, 0, 0, color, ModConfig.INSTANCE.hotbarNumberShadow);
+				gui.pose().popPose();
+			}
+		}
+
+		if (!behind) {
+			gui.pose().popPose();
+		}
+	}
+
+	@Inject(method = "renderItemHotbar", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;disableBlend()V", ordinal = 0))
+	private void alteration$renderItemHotbarInvoke(GuiGraphics gui, DeltaTracker delta, CallbackInfo ci) {
+		if (ModConfig.INSTANCE.hotbarNumberBehind) {
+			alteration$renderHotbarNumber(gui, delta, ci, true);
+		}
+	}
+
+	@Inject(method = "renderItemHotbar", at = @At(value = "TAIL"))
+	private void alteration$renderItemHotbar(GuiGraphics gui, DeltaTracker delta, CallbackInfo ci) {
+		if (!ModConfig.INSTANCE.hotbarNumberBehind) {
+			alteration$renderHotbarNumber(gui, delta, ci, false);
+		}
 	}
 }

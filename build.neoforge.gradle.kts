@@ -101,6 +101,8 @@ dependencies {
 	compileOnly("maven.modrinth:supplementaries:JuYIXjpy")
 	compileOnly("maven.modrinth:moonlight:FhoIf5nd")
 	compileOnly("maven.modrinth:supplementaries-squared:1uYFhgHN")
+
+	compileOnly("maven.modrinth:accessories:dy9BbDEy")
 }
 
 tasks.named("createMinecraftArtifacts") {

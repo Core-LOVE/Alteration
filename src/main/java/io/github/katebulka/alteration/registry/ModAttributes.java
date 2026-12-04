@@ -33,4 +33,8 @@ public class ModAttributes {
 //			new RangedAttribute("attribute.alteration.impact_resistance", 0.0D, -Double.MAX_VALUE, Double.MAX_VALUE)
 //					.setSyncable(true)
 //	);
+
+	public static void initialize() {
+
+	}
 }

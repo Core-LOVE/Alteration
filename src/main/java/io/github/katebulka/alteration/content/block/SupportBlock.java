@@ -1,5 +1,7 @@
 package io.github.katebulka.alteration.content.block;
 
+import io.github.katebulka.alteration.ModConfig;
+import io.github.katebulka.alteration.other.IRegisterable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

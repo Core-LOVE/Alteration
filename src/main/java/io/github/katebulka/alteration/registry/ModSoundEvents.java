@@ -28,4 +28,8 @@ public class ModSoundEvents {
 
 	public static final Supplier<SoundEvent> BUBBLE_POP = register("minecraft", "ui.hud.bubble_pop");
 	public static final Supplier<SoundEvent> HP_HEAL = register("alteration", "ui.hud.hp_heal");
+
+	public static void initialize() {
+
+	}
 }

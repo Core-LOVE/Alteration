@@ -3,12 +3,16 @@ package io.github.katebulka.alteration.platform.neoforge;
 //? neoforge {
 
 import io.github.katebulka.alteration.AlterationMod;
+import io.github.katebulka.alteration.ModConfig;
 import io.github.katebulka.alteration.registry.ModAttributes;
 import io.github.katebulka.alteration.registry.ModBlocks;
+import io.github.katebulka.alteration.registry.ModDecorators;
 import io.github.katebulka.alteration.registry.ModItems;
 import io.github.katebulka.alteration.registry.ModSoundEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.bus.api.IEventBus;
@@ -25,30 +29,33 @@ import java.util.function.Supplier;
 
 @Mod(AlterationMod.MOD_ID)
 public class NeoforgeEntrypoint {
-	private static <T> void registerBus(IEventBus modEventBus, Registry registries, HashMap<ResourceLocation, Supplier<T>> map) {
-		Map<String, DeferredRegister> ARR = new HashMap<>();
+	private static <T> void registerBus(IEventBus modEventBus, ResourceKey<? extends Registry<T>> registryKey, HashMap<ResourceLocation, Supplier<T>> map) {
+		Map<String, DeferredRegister<T>> registers = new HashMap<>();
 
 		map.forEach((id, supplier) -> {
-			if (!ARR.containsKey(id.getNamespace())) {
-				ARR.put(id.getNamespace(), DeferredRegister.create(registries, id.getNamespace()));
-			}
-
-			ARR.get(id.getNamespace()).register(id.getPath(), supplier);
+			registers.computeIfAbsent(id.getNamespace(), namespace -> DeferredRegister.create(registryKey, namespace)).register(id.getPath(), supplier);
 		});
 
-		ARR.forEach((namespace, reg) -> {
-			reg.register(modEventBus);
-		});
+		registers.values().forEach(reg -> reg.register(modEventBus));
 	}
 
 	public static void register(IEventBus modEventBus) {
-		registerBus(modEventBus, BuiltInRegistries.SOUND_EVENT, ModSoundEvents.MAP);
-		registerBus(modEventBus, BuiltInRegistries.ATTRIBUTE, ModAttributes.MAP);
-//		registerBus(modEventBus, BuiltInRegistries.BLOCK, ModBlocks.MAP);
-//		registerBus(modEventBus, BuiltInRegistries.ITEM, ModItems.MAP);
+		ModSoundEvents.initialize();
+		ModAttributes.initialize();
+		ModBlocks.initialize();
+		ModItems.initialize();
+		ModDecorators.initialize();
+
+		registerBus(modEventBus, Registries.SOUND_EVENT, ModSoundEvents.MAP);
+		registerBus(modEventBus, Registries.ATTRIBUTE, ModAttributes.MAP);
+		registerBus(modEventBus, Registries.BLOCK, ModBlocks.MAP);
+		registerBus(modEventBus, Registries.ITEM, ModItems.MAP);
+		registerBus(modEventBus, Registries.TREE_DECORATOR_TYPE, ModDecorators.MAP);
 	}
 
 	public NeoforgeEntrypoint(IEventBus modEventBus, ModContainer modContainer) throws IOException {
+		ModConfig.load();
+		register(modEventBus);
 		AlterationMod.onInitialize();
 	}
 }

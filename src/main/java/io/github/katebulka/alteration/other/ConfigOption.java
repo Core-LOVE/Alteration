@@ -1,4 +1,6 @@
-package io.github.katebulka.alteration.annotation;
+package io.github.katebulka.alteration.other;
+
+import io.github.katebulka.alteration.compat.yacl.IconInterfaceProvider;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -14,4 +16,9 @@ public @interface ConfigOption {
 	float max() default 1f;
 	float interval() default 1f;
 	String type() default "default";
+	Class<? extends IconInterfaceProvider<?>> icon() default IconInterfaceProvider.None.class;
+	String block() default "";
+	String item() default "";
+	boolean allow_alpha() default true;
+	String group() default "";
 }

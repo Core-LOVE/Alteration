@@ -7,6 +7,17 @@
   "config.alteration.category.visual": "Visual",
   "config.alteration.category.audial": "Sounds",
   "config.alteration.category.integration": "Integration",
+  "config.alteration.category.content": "Content",
+
+  "config.alteration.group.burst_door": "Burst Doors",
+  "config.alteration.group.terraria_space": "Terraria Space",
+  "config.alteration.group.qol": "QOL",
+  "config.alteration.group.terraria_lighting": "Terraria (Mixed) Lighting",
+  "config.alteration.group.oxygen_bar_backport": "1.21.2+ Oxygen Bar Backport",
+  "config.alteration.group.tooltip": "Tooltips",
+  "config.alteration.group.nostalgia": "Nostalgia",
+  "config.alteration.group.sound_proof": "Wool Sound Proof",
+  "config.alteration.group.hotbar_number": "Hotbar Slot Numbers",
 
   "config.alteration.option.item_ignore_blocks": "Item-Passable Blocks",
   "config.alteration.option.mixed_lights": "Terraria Lighting",
@@ -53,8 +64,52 @@
   "config.alteration.option.gunpowder_block_reaction": "Gunpowder Block's Lava Reaction",
   "config.alteration.option.lightning_prevention": "Lightning Prevention",
 
+  "config.alteration.option.support_block": "Support Block",
+  "config.alteration.option.redstone_dust_block": "Redstone Sand",
+
+  "config.alteration.option.hotbar_numbers": "Hotbar Slot Numbers",
+  "config.alteration.option.hotbar_number_shadow": "Hotbar Slot Numbers (Shadow)",
+  "config.alteration.option.hotbar_number_behind": "Hotbar Slot Numbers (Behind Items)",
+  "config.alteration.option.hotbar_number_when_no_item": "Hotbar Slot Numbers (Only When Empty)",
+  "config.alteration.option.hotbar_number_selected_override": "Hotbar Slot Numbers (Selected Override)",
+  "config.alteration.option.hotbar_number_hotkeys": "Hotbar Slot Numbers (Hotkeys)",
+  "config.alteration.option.hotbar_number_scale": "Hotbar Slot Numbers (Scale)",
+  "config.alteration.option.hotbar_number_scale_selected": "Hotbar Slot Numbers (Selected Scale)",
+  "config.alteration.option.hotbar_number_color": "Hotbar Slot Numbers (Color)",
+  "config.alteration.option.hotbar_number_color_selected": "Hotbar Slot Numbers (Selected Color)",
+  "config.alteration.option.hotbar_number_offset_x": "Hotbar Slot Numbers (Hor. Offset)",
+  "config.alteration.option.hotbar_number_offset_y": "Hotbar Slot Numbers (Ver. Offset)",
+
+  "config.alteration.option.hotbar_number_align_x": "Hotbar Slot Numbers (Hor. Align)",
+  "config.alteration.option.hotbar_number_align_y": "Hotbar Slot Numbers (Ver. Align)",
+  "config.alteration.option.hotbar_number_easing": "Hotbar Slot Numbers (Easing Speed)",
+
+  "config.alteration.option.accessories_slots": "Accessories Slots",
 
 
+
+
+  "config.alteration.tooltip.accessories_slots": "accessories_slot_id:survival_x:survival_y:creative_x:creative_y",
+
+  "config.alteration.tooltip.hotbar_number_align_x": "",
+  "config.alteration.tooltip.hotbar_number_align_y": "",
+  "config.alteration.tooltip.hotbar_number_easing": "Easing speed when selecting a Slot",
+
+  "config.alteration.tooltip.hotbar_numbers": "Displays Slot Numbers in Hotbar",
+  "config.alteration.tooltip.hotbar_number_shadow": "Renders Shadow behind Slot Numbers",
+  "config.alteration.tooltip.hotbar_number_behind": "Renders Slot Numbers behind items instead of in front",
+  "config.alteration.tooltip.hotbar_number_when_no_item": "Only shows Slot Number when the Slot is empty",
+  "config.alteration.tooltip.hotbar_number_selected_override": "Force-draws Hotbar Number if Item is selected",
+  "config.alteration.tooltip.hotbar_number_hotkeys": "Displays the actual Slot's hotkey instead of Slot's number",
+  "config.alteration.tooltip.hotbar_number_scale": "",
+  "config.alteration.tooltip.hotbar_number_scale_selected": "",
+  "config.alteration.tooltip.hotbar_number_color": "",
+  "config.alteration.tooltip.hotbar_number_color_selected": "",
+  "config.alteration.tooltip.hotbar_number_offset_x": "",
+  "config.alteration.tooltip.hotbar_number_offset_y": "",
+
+  "config.alteration.tooltip.support_block": "A block that breaks only when a parent block is broken, acts as an alternative to Scaffolding",
+  "config.alteration.tooltip.redstone_dust_block": "A falling block that outputs 15 redstone powers",
 
   "config.alteration.tooltip.lightning_prevention": "Adds a blacklist for Lightning strike base blocks and a whitelist for Lightning fire base blocks",
   "config.alteration.tooltip.darker_ao": "",
@@ -96,5 +151,10 @@
   "config.alteration.tooltip.play_heal_sound": "Play heal sound when health goes up",
 
   "config.alteration.tooltip.easy_block_replace": "Replace flowers and other similar blocks with other blocks more easily",
-  "config.alteration.tooltip.fire_immune_items": "Some items are immune to Fire now (but not lava!)"
+  "config.alteration.tooltip.fire_immune_items": "Some items are immune to Fire now (but not lava!)",
+
+
+
+  "block.alteration.support": "Support",
+  "block.alteration.redstone_sand": "Redstone Sand"
 }

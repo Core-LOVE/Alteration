@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alteration:block/redstone_sand"
+      },
+      {
+        "model": "alteration:block/redstone_sand",
+        "y": 90
+      },
+      {
+        "model": "alteration:block/redstone_sand",
+        "y": 180
+      },
+      {
+        "model": "alteration:block/redstone_sand",
+        "y": 270
+      }
+    ]
+  }
+}

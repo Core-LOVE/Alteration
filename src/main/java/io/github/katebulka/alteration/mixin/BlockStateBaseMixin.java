@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import io.github.katebulka.alteration.ModConfig;
-import io.github.katebulka.alteration.registry.ModBlockTags;
+import io.github.katebulka.alteration.registry.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;

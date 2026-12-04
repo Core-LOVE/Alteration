@@ -2,14 +2,13 @@ package io.github.katebulka.alteration.helper;
 
 import io.github.katebulka.alteration.ModConfig;
 import io.github.katebulka.alteration.mixin.accessor.TrapDoorBlockAccessor;
-import io.github.katebulka.alteration.registry.ModBlockTags;
+import io.github.katebulka.alteration.registry.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;

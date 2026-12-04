@@ -3,22 +3,19 @@ package io.github.katebulka.alteration;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.TypeAdapter;
-import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
-import io.github.katebulka.alteration.annotation.ConfigOption;
-import org.jetbrains.annotations.NotNull;
+import io.github.katebulka.alteration.compat.accessories.AccessoriesCompat;
+import io.github.katebulka.alteration.other.ConfigOption;
 
-import java.awt.*;
+import java.awt.Color;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.regex.Pattern;
 
 public class ModConfig {
 	private static final TypeAdapter<Color> COLOR_ADAPTER = new TypeAdapter<>() {
@@ -70,97 +67,109 @@ public class ModConfig {
 		EXPLODE
 	}
 
+	public enum Registration {
+		ENABLED,
+		HIDDEN,
+		DISABLED
+	}
+
 	//
 
-	@ConfigOption(key = "burst_door", category = "gameplay")
+	@ConfigOption(key = "burst_door", category = "gameplay", group = "burst_door")
 	public boolean burstDoor = true;
 
-	@ConfigOption(key = "close_doors", category = "gameplay")
+	@ConfigOption(key = "close_doors", category = "gameplay", group = "burst_door")
 	public boolean closeDoors = true;
 
-	@ConfigOption(key = "affect_trapdoors", category = "gameplay")
+	@ConfigOption(key = "affect_trapdoors", category = "gameplay", group = "burst_door")
 	public boolean affectTrapdoors = true;
 
-	@ConfigOption(key = "affect_nearby_doors", category = "gameplay")
+	@ConfigOption(key = "affect_nearby_doors", category = "gameplay", group = "burst_door")
 	public boolean affectNearbyDoors = true;
 
-	@ConfigOption(key = "change_gravity", category = "gameplay")
+	@ConfigOption(key = "change_gravity", category = "gameplay", group = "terraria_space")
 	public boolean changeGravity = true;
 
-	@ConfigOption(key = "change_gravity_min_y", category = "gameplay", min = -9999F, max = 9999F)
+	@ConfigOption(key = "change_gravity_min_y", category = "gameplay", min = -9999F, max = 9999F, group = "terraria_space")
 	public int changeGravityMinY = 256;
 
-	@ConfigOption(key = "change_gravity_max_y", category = "gameplay", min = -9999F, max = 9999F)
+	@ConfigOption(key = "change_gravity_max_y", category = "gameplay", min = -9999F, max = 9999F, group = "terraria_space")
 	public int changeGravityMaxY = 320;
 
-	@ConfigOption(key = "gravity", category = "gameplay", min = 0f, max = 1f)
+	@ConfigOption(key = "gravity", category = "gameplay", min = 0f, max = 1f, group = "terraria_space")
 	public double gravity = 0.3D;
 
-	@ConfigOption(key = "affect_particles", category = "visual")
+	@ConfigOption(key = "affect_particles", category = "visual", group = "terraria_space")
 	public boolean gravityAffectParticles = true;
 
-	@ConfigOption(key = "item_ignore_blocks", category = "gameplay")
+	@ConfigOption(key = "item_ignore_blocks", category = "gameplay", group = "qol")
 	public boolean itemIgnoreBlocks = true;
 
-	@ConfigOption(key = "easy_block_replace", category = "gameplay")
+	@ConfigOption(key = "easy_block_replace", category = "gameplay", group = "qol")
 	public boolean easyBlockReplace = true;
 
-	@ConfigOption(key = "fire_immune_items", category = "gameplay")
+	@ConfigOption(key = "fire_immune_items", category = "gameplay", group = "qol")
 	public boolean fireImmuneItems = true;
 
-	@ConfigOption(key = "mixed_lights", category = "visual")
-	public boolean mixedLights = true;
+	@ConfigOption(key = "mixed_lights", category = "visual", group = "terraria_lighting")
+	public boolean mixedLights = false;
 
-	@ConfigOption(key = "flat_strength", category = "visual", min = 0f, max = 1f)
+	@ConfigOption(key = "flat_strength", category = "visual", min = 0f, max = 1f, group = "terraria_lighting")
 	public float flatStrength = 0.75f;
 
-	@ConfigOption(key = "render_empty_air", category = "visual")
+	@ConfigOption(key = "render_empty_air", category = "visual", group = "oxygen_bar_backport")
 	public boolean renderEmptyBubbles = true;
 
-	@ConfigOption(key = "better_trim_tooltip", category = "visual")
+	@ConfigOption(key = "better_trim_tooltip", category = "visual", group = "tooltip")
 	public boolean betterTrimTooltip = true;
 
-	@ConfigOption(key = "banner_tooltip", category = "visual")
+	@ConfigOption(key = "banner_tooltip", category = "visual", group = "tooltip")
 	public boolean bannerTooltip = true;
 
-	@ConfigOption(key = "book_tooltip", category = "visual")
+	@ConfigOption(key = "book_tooltip", category = "visual", group = "tooltip")
 	public boolean bookTooltip = true;
 
-	@ConfigOption(key = "book_tooltip_lines", category = "visual", min = 1f, max = 14f)
+	@ConfigOption(key = "book_tooltip_lines", category = "visual", min = 1f, max = 14f, group = "tooltip")
 	public int bookTooltipLines = 7;
 
-	@ConfigOption(key = "tooltip_can_expand", category = "visual")
+	@ConfigOption(key = "tooltip_can_expand", category = "visual", group = "tooltip")
 	public boolean tooltipCanExpand = true;
 
-	@ConfigOption(key = "play_ui_bubble_pop", category = "audial")
+	@ConfigOption(key = "play_ui_bubble_pop", category = "audial", group = "oxygen_bar_backport")
 	public boolean playUiBubblePop = true;
 
-	@ConfigOption(key = "play_ui_bubble_pop_outside", category = "audial")
+	@ConfigOption(key = "play_ui_bubble_pop_outside", category = "audial", group = "oxygen_bar_backport")
 	public boolean playUiBubblePopOutside = false;
 
-	@ConfigOption(key = "play_heal_sound", category = "audial")
+	@ConfigOption(key = "play_heal_sound", category = "audial", group = "qol")
 	public boolean playHealSound = true;
 
-	@ConfigOption(key = "hover_text_color_enabled", category = "visual")
+	@ConfigOption(key = "hover_text_color_enabled", category = "visual", group = "nostalgia")
 	public boolean hoverTextColorEnabled = true;
 
-	@ConfigOption(key = "hover_text_color", category = "visual")
+	@ConfigOption(key = "hover_text_color", category = "visual", group = "nostalgia")
 	public Color hoverTextColor = new Color(255, 255, 84);
 
-	@ConfigOption(key = "sound_proof", category = "audial")
+	@ConfigOption(key = "sound_proof", category = "audial", group = "sound_proof")
 	public boolean soundProof = true;
 
-	@ConfigOption(key = "sound_proof_distance", category = "audial", min = 0F, max = 1F)
+	@ConfigOption(key = "sound_proof_distance", category = "audial", min = 0F, max = 1F, group = "sound_proof")
 	public float soundProofDistance = 1.0F;
 
-	@ConfigOption(key = "sound_proof_interval", category = "audial", min = 0F, max = 1F)
+	@ConfigOption(key = "sound_proof_interval", category = "audial", min = 0F, max = 1F, group = "sound_proof")
 	public float soundProofInterval = 0.5F;
 
-	@ConfigOption(key = "ao_falling_blocks", category = "visual")
+	@ConfigOption(key = "ao_falling_blocks", category = "visual", group = "qol")
 	public boolean aoFallingBlocks = true;
 
-	@ConfigOption(key = "sticky_chains", category = "gameplay")
+	@ConfigOption(key = "sticky_chains", category = "gameplay", group = "qol")
 	public boolean stickyChains = true;
+
+	@ConfigOption(key = "support_block", category = "content", block = "support")
+	public Registration supportBlock = Registration.ENABLED;
+
+	@ConfigOption(key = "redstone_dust_block", category = "content", block = "redstone_sand")
+	public Registration redstoneDustBlock = Registration.ENABLED;
 
 //	@ConfigOption(key = "play_time", category = "visual")
 //	public boolean playTime = true;
@@ -174,26 +183,74 @@ public class ModConfig {
 //	@ConfigOption(key = "server_play_time_position", category = "visual")
 //	public ServerEntryRenderPos serverPlayTimePosition = ServerEntryRenderPos.AFTER_NAME;
 
-	@ConfigOption(key = "chains_suspend_falling", category = "gameplay")
+	@ConfigOption(key = "chains_suspend_falling", category = "gameplay", group = "qol")
 	public boolean chainsSuspendFalling = true;
 
-	@ConfigOption(key = "darker_ao", category = "visual")
+	@ConfigOption(key = "darker_ao", category = "visual", group = "nostalgia")
 	public boolean darkerAmbientOcclusion = true;
 
-	@ConfigOption(key = "darker_water", category = "visual")
+	@ConfigOption(key = "darker_water", category = "visual", group = "nostalgia")
 	public boolean darkerWater = true;
 
-	@ConfigOption(key = "shady_faces", category = "visual")
+	@ConfigOption(key = "shady_faces", category = "visual", group = "nostalgia")
 	public boolean shadyFaces = true;
 
 	@ConfigOption(key = "gunpowder_block_reaction", category = "integration")
 	public GunpowderBlockInteraction gunpowderBlockReaction = GunpowderBlockInteraction.DESTROY;
 
-	@ConfigOption(key = "stripped_bonemeal", category = "gameplay")
+	@ConfigOption(key = "stripped_bonemeal", category = "gameplay", group = "qol")
 	public boolean strippedLogBonemeal = true;
 
-	@ConfigOption(key = "lightning_prevention", category = "gameplay")
+	@ConfigOption(key = "lightning_prevention", category = "gameplay", group = "qol")
 	public boolean lightningPrevention = true;
+
+	@ConfigOption(key = "hotbar_numbers", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumbers = true;
+
+	@ConfigOption(key = "hotbar_number_shadow", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumberShadow = true;
+
+	@ConfigOption(key = "hotbar_number_behind", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumberBehind = false;
+
+	@ConfigOption(key = "hotbar_number_when_no_item", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumberWhenNoItem = true;
+
+	@ConfigOption(key = "hotbar_number_selected_override", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumberSelectedOverride = false;
+
+	@ConfigOption(key = "hotbar_number_hotkeys", category = "visual", group = "hotbar_number")
+	public boolean hotbarNumberHotkeys = true;
+
+	@ConfigOption(key = "hotbar_number_scale", category = "visual", min = 0F, max = 2F, group = "hotbar_number")
+	public float hotbarNumberScale = 1.0F;
+
+	@ConfigOption(key = "hotbar_number_scale_selected", category = "visual", min = 0F, max = 2F, group = "hotbar_number")
+	public float hotbarNumberScaleSelected = 1.25F;
+
+	@ConfigOption(key = "hotbar_number_color", category = "visual", group = "hotbar_number")
+	public Color hotbarNumberColor = new Color(255, 255, 255, 127);
+
+	@ConfigOption(key = "hotbar_number_color_selected", category = "visual", group = "hotbar_number")
+	public Color hotbarNumberColorSelected = new Color(255, 255, 84, 220);
+
+	@ConfigOption(key = "hotbar_number_offset_x", category = "visual", min = -4f, max = 16f, group = "hotbar_number")
+	public int hotbarNumberOffsetX = 1;
+
+	@ConfigOption(key = "hotbar_number_offset_y", category = "visual", min = -4f, max = 16f, group = "hotbar_number")
+	public int hotbarNumberOffsetY = 0;
+
+	@ConfigOption(key = "hotbar_number_align_x", category = "visual", min = -4f, max = 16f, group = "hotbar_number")
+	public float hotbarNumberAlignX = 0.0f;
+
+	@ConfigOption(key = "hotbar_number_align_y", category = "visual", min = -4f, max = 16f, group = "hotbar_number")
+	public float hotbarNumberAlignY = 0.0f;
+
+	@ConfigOption(key = "hotbar_number_easing", category = "visual", min = 0f, max = 1f, group = "hotbar_number")
+	public float hotbarNumberEasing = 0.3f;
+
+	@ConfigOption(key = "accessories_slots", category = "integration")
+	public List<String> accessoriesSlots = new ArrayList<>(List.of());
 
 //	@ConfigOption(key = "gunpowder_interaction", category = "interaction")
 //	public enum gunpowderInteraction {
@@ -223,6 +280,8 @@ public class ModConfig {
 			INSTANCE = new ModConfig();
 			save();
 		}
+
+		AccessoriesCompat.reload();
 	}
 
 	public static void save() {
@@ -231,5 +290,7 @@ public class ModConfig {
 		} catch (IOException e) {
 			AlterationMod.LOGGER.error("Failed to save Alteration config!", e);
 		}
+
+		AccessoriesCompat.reload();
 	}
 }

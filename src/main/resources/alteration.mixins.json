@@ -10,6 +10,10 @@
   "mixins": [
     "accessor.TrapDoorBlockAccessor",
     "accessor.AxeItemAccessor",
+    "accessor.TreeDecoratorTypeAccessor",
+    "accessor.AbstractContainerMenuAccessor",
+    "accessor.SlotAccessor",
+    "accessor.SlotWrapperAccessor",
 
     "ItemEntityMixin",
     "BlockBehaviourMixin",
@@ -23,6 +27,8 @@
     "ServerLevelMixin",
     "LightningBoltMixin",
     "BonemealItemMixin",
+    "InventoryMenuMixin",
+    "CreativeModeInventoryScreenMixin",
 
     "cnc.GunpowderBlockMixin"
   ],
@@ -37,6 +43,9 @@
     "client.AbstractCandleBlockMixin",
     "client.FallingBlockRendererMixin",
     "client.AmbientOcclusionFaceMixin",
+    "client.WaterMixin",
+    "client.BiomeListMixin",
+    "client.InventoryScreenMixin",
 
     "sodium.SmoothLightPipelineMixin",
 

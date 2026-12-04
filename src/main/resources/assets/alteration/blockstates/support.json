@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "alteration:block/support",
+      "x": 90,
+      "z": 90
+    },
+    "axis=y": {
+      "model": "alteration:block/support"
+    },
+    "axis=z": {
+      "model": "alteration:block/support",
+      "x": 90,
+      "z": 180
+    }
+  }
+}

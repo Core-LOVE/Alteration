@@ -163,3 +163,4 @@ Darker Ambient Occlusion, Darker Water & Shady Faces tweaks (toggleable).
 * https://modrinth.com/mod/burst-door-open
 * https://modrinth.com/mod/revertbark
 * https://modrinth.com/mod/world-play-time
+* https://modrinth.com/mod/charm

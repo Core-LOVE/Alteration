@@ -16,13 +16,6 @@ Backported 1.21.2+ oxygen bar update, as well as backporting bubble pop sound (b
 
 ---
 
-### "Terraria" Lighting **[REQUIRES SODIUM]**
-Terraria-like lighting system, which mixes both flat and smooth lighting (Strength is configurable).
-
-![Terraria Lighting Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/lighting.png)
-
----
-
 ### Item-Passable Blocks
 Items can now pass through blocks like leaves (Configurable with block tag).
 
@@ -113,8 +106,56 @@ Now you can add certain Accessories slots to vanilla inventories! (Requires Acce
 
 ---
 
+### EMI Vanilla Theme Redesign
+A slight glow-up of EMI's vanilla theme, making it even more vanilla
+
+![EMI Redesign Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/emi_redesign.png)
+
+---
+
+### Taller Creative Inventory
+You can now make Creative Inventory taller!
+
+![Taller Creative Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/taller_creative_inventory.png)
+
+---
+
+### Doors on Stairs
+Now you can place doors on stairs!
+
+![Doors on Stairs Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/doors_stairs.png)
+
+---
+
+### Flat Items
+Now you can have a retro item rendering! Includes a whitelist/blacklist support!
+
+![Flat Items Image](https://raw.githubusercontent.com/Core-LOVE/Alteration/refs/heads/main/images/flat_items.png)
+
+---
+
 ### Gunpowder Block's reaction to Lava
 When Caverns & Chasms is installed, Gunpowder Block can now have 3 reactions to Lava (toggleable): None, Break or Explode.
+
+---
+
+### Saved Hotbars as a regular Creative Tab
+You can make Saved Hotbars a regular creative tab... For some reason.
+
+---
+
+### Copper Oxidization Modification
+Now you can change how Copper oxidizes (should it oxidize faster to water, or oxidize only to water?)
+
+---
+
+### Bundle Jumble
+Port of Bundle Jumble mod! It gives you the ability to place random blocks from inside your bundle, which makes it a nice building tool.
+
+---
+
+### New Tree Decorators, Foliage Placers & Trunk Placers
+Provides new datapack stuff for datapack/modpack creators! (Thanks to Regions Unexplored for existing lol)
 
 ---
 
@@ -164,3 +205,7 @@ Darker Ambient Occlusion, Darker Water & Shady Faces tweaks (toggleable).
 * https://modrinth.com/mod/revertbark
 * https://modrinth.com/mod/world-play-time
 * https://modrinth.com/mod/charm
+* https://modrinth.com/mod/bundle-jumble
+* https://modrinth.com/mod/regions-unexplored
+* https://modrinth.com/mod/stairdoors-extended
+* https://modrinth.com/mod/way-much-faster-oxidize

@@ -2,11 +2,11 @@ package io.github.katebulka.alteration.platform.neoforge;
 
 //? neoforge {
 
-/*import io.github.katebulka.alteration.AlterationMod;
+import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.ModConfig;
 import io.github.katebulka.alteration.registry.ModAttributes;
 import io.github.katebulka.alteration.registry.ModBlocks;
-import io.github.katebulka.alteration.registry.ModDecorators;
+import io.github.katebulka.alteration.registry.worldgen.ModDecorators;
 import io.github.katebulka.alteration.registry.ModItems;
 import io.github.katebulka.alteration.registry.ModSoundEvents;
 import net.minecraft.core.Registry;
@@ -54,9 +54,8 @@ public class NeoforgeEntrypoint {
 	}
 
 	public NeoforgeEntrypoint(IEventBus modEventBus, ModContainer modContainer) throws IOException {
-		ModConfig.load();
 		register(modEventBus);
 		AlterationMod.onInitialize();
 	}
 }
-*///?}
+//?}

@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.fabric;
 
 //? fabric {
 
-import io.github.katebulka.alteration.event.ExampleEventHandler; // sample_content
+/*import io.github.katebulka.alteration.event.ExampleEventHandler; // sample_content
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents; // sample_content
 import net.minecraft.server.level.ServerPlayer; // sample_content
 
@@ -19,4 +19,4 @@ public class FabricEventSubscriber {
 		//?}
 	}
 }
-//?}
+*///?}

@@ -2,7 +2,7 @@
 id = "alteration"
 name = "Alteration"
 group = "io.github.katebulka"
-version = "2.0.0"
+version = "2.1.0"
 channel_tag = ""
 description = "A mod that adds various random tweaks"
 authors = ["KateBulka"]
@@ -41,7 +41,7 @@ name = "KateBulka"
 url = "https://github.com/Core-LOVE"
 
 [fabric]
-deps.fabric-loader = "0.19.2"
+deps.fabric-loader = "0.19.5"
 
 [fabric."1.19.2"]
 deps.minecraft = "1.19.2"
@@ -74,7 +74,7 @@ deps.forge = "43.5.2"
 
 [neoforge."1.21.1"]
 deps.minecraft = "1.21.1"
-deps.neoforge = "21.1.267"
+deps.neoforge = "21.1.268"
 
 [neoforge."26.1.2"]
 deps.minecraft = "26.1.2"

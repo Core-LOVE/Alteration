@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.fabric;
 
 //? fabric {
 
-import io.github.katebulka.alteration.platform.Platform;
+/*import io.github.katebulka.alteration.platform.Platform;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class FabricPlatform implements Platform {
@@ -27,4 +27,4 @@ public class FabricPlatform implements Platform {
 		return FabricLoader.getInstance().isDevelopmentEnvironment();
 	}
 }
-//?}
+*///?}

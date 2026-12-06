@@ -86,8 +86,57 @@
 
   "config.alteration.option.accessories_slots": "Accessories Slots",
 
+  "config.alteration.option.door_on_stairs": "Placing Doors on Stairs",
+
+  "config.alteration.option.lod_bias": "LOD Bias",
+
+  "config.alteration.option.item_shadows": "Item Entities Shadows",
+  "config.alteration.option.block_items_flat": "Flat Block Items",
+  "config.alteration.option.classic_draw": "Classic Item Entity Draw",
+  "config.alteration.option.rotating_items": "Rotating Item Entities",
+  "config.alteration.option.flat_held_items": "Flat Held Items",
+  "config.alteration.option.retro_bobbing": "Retro Item Entity Bobbing",
+  "config.alteration.option.creative_inventory_rows": "Creative Inventory Rows",
+  "config.alteration.option.copper_oxidize": "Copper Oxidation Mode",
+
+  "config.alteration.group.bundle": "Bundle Jumble",
+  "config.alteration.group.emi": "EMI",
+
+  "config.alteration.option.flat_items_list_mode": "Flat Items List Mode",
+  "config.alteration.option.flat_items_list": "Flat Items List",
+  "config.alteration.option.creative_inventory_no_saved_hotbars": "No Saved Hotbars",
+  "config.alteration.option.bundle_jumble": "Bundle Jumble",
+  "config.alteration.option.bundle_refill_searches_hotbar": "Bundle Refill Searches Hotbar",
+  "config.alteration.option.bundle_shift_drops_items": "Shift Drops Bundle Items",
+  "config.alteration.option.bundle_automatic_refill": "Automatic Bundle Refill",
+  "config.alteration.option.emi_redesign": "EMI Redesign",
 
 
+
+
+  "config.alteration.tooltip.book_tooltip_lines": "Maximum visible lines in Written Book tooltip",
+  "config.alteration.tooltip.sticky_chains": "",
+  "config.alteration.tooltip.flat_items_list_mode": "",
+  "config.alteration.tooltip.flat_items_list": "",
+  "config.alteration.tooltip.creative_inventory_no_saved_hotbars": "Makes Saved Hotbars Tab a default Tab",
+  "config.alteration.tooltip.bundle_jumble": "Place blocks from your bundle randomly to assist in building",
+  "config.alteration.tooltip.bundle_refill_searches_hotbar": "",
+  "config.alteration.tooltip.bundle_shift_drops_items": "",
+  "config.alteration.tooltip.bundle_automatic_refill": "",
+  "config.alteration.tooltip.emi_redesign": "Slightly redesigns EMI's Vanilla Theme",
+
+  "config.alteration.tooltip.item_shadows": "",
+  "config.alteration.tooltip.block_items_flat": "",
+  "config.alteration.tooltip.classic_draw": "Draws Item Entities flat",
+  "config.alteration.tooltip.rotating_items": "Should Item Entities rotate?",
+  "config.alteration.tooltip.flat_held_items": "Should Items appear flat when held?",
+  "config.alteration.tooltip.retro_bobbing": "Should Item Entities bob differently?",
+  "config.alteration.tooltip.creative_inventory_rows": "Configure how much rows should appear in Creative Inventory (Vanilla is 5)",
+  "config.alteration.tooltip.copper_oxidize": "Changes how Copper Oxidization happens",
+
+  "config.alteration.tooltip.lod_bias": "LOD Bias changes how far before the next mipmap level is used",
+
+  "config.alteration.tooltip.door_on_stairs": "Allows doors to be placed on stairs",
 
   "config.alteration.tooltip.accessories_slots": "accessories_slot_id:survival_x:survival_y:creative_x:creative_y",
 

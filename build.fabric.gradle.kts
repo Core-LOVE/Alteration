@@ -110,6 +110,11 @@ dependencies {
 	modCompileOnly("maven.modrinth:moonlight:${property("moonlight_version")}")
 	modCompileOnly("maven.modrinth:raised:${property("raised_version")}")
 
+	modCompileOnly("maven.modrinth:emi:${property("emi_version")}")
+	modCompileOnly("maven.modrinth:reliable-emi:${property("remi_version")}")
+//
+//	modImplementation("maven.modrinth:veil:${property("veil_version")}")
+
 //	modCompileOnly("maven.modrinth:supplementaries-squared:1uYFhgHN")
 
 	if (sc.current.parsed >= "1.20.1") {

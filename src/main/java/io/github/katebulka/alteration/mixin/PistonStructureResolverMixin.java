@@ -36,7 +36,7 @@ public abstract class PistonStructureResolverMixin {
 	}
 
 	//? fabric {
-	@WrapOperation(method = "addBlockLine",
+	/*@WrapOperation(method = "addBlockLine",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;isSticky(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean alteration$stickyChainBlock(BlockState state, Operation<Boolean> original) {
 		boolean og = original.call(state);
@@ -66,8 +66,8 @@ public abstract class PistonStructureResolverMixin {
 
 		return alteration$canConnect(self, other, branchDir) || alteration$canConnect(other, self, branchDir.getOpposite());
 	}
-	//?} else {
-	/*@WrapOperation(method = "addBlockLine",
+	*///?} else {
+	@WrapOperation(method = "addBlockLine",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isStickyBlock()Z"))
 	private boolean alteration$stickyChainBlock(BlockState state, Operation<Boolean> original) {
 		boolean og = original.call(state);
@@ -97,5 +97,5 @@ public abstract class PistonStructureResolverMixin {
 
 		return alteration$canConnect(self, other, branchDir) || alteration$canConnect(other, self, branchDir.getOpposite());
 	}
-	*///?}
+	//?}
 }

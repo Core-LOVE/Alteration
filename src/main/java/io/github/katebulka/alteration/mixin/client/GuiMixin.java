@@ -46,7 +46,7 @@ public class GuiMixin {
 	private static final ResourceLocation alteration$hotbarFont = AlterationMod.id("hotbar");
 
 	//? fabric {
-	@Unique
+	/*@Unique
 	private int alteration$getRightHeight() {
 		LivingEntity mount = this.getPlayerVehicleWithHealth();
 		int max = this.getVehicleMaxHearts(mount);
@@ -67,10 +67,10 @@ public class GuiMixin {
 	private int getVehicleMaxHearts(LivingEntity entity) {
 		throw new AssertionError();
 	}
-	//?} else {
-	/*@Shadow
+	*///?} else {
+	@Shadow
 	public int rightHeight;
-	*///?}
+	//?}
 
 	@Shadow
 	@Final
@@ -113,9 +113,9 @@ public class GuiMixin {
 	private boolean alteration$scalesInitialized = false;
 
 	//? fabric {
-	@Inject(method = "renderPlayerHealth", at = @At("HEAD"))
+	//@Inject(method = "renderPlayerHealth", at = @At("HEAD"))
 	 //?} else {
-	//@Inject(method = "renderHealthLevel", at = @At("HEAD"))
+	@Inject(method = "renderHealthLevel", at = @At("HEAD"))
 			//?}
 	private void alteration$renderHealthLevel(GuiGraphics guiGraphics, CallbackInfo ci) {
 		if (!ModConfig.INSTANCE.playHealSound) {
@@ -136,7 +136,7 @@ public class GuiMixin {
 	}
 
 	//? fabric {
-	@Inject(method = "renderPlayerHealth", at = @At(
+	/*@Inject(method = "renderPlayerHealth", at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/player/Player;getMaxAirSupply()I"))
 	private void alteration$renderAirBubblesFabric(GuiGraphics g, CallbackInfo ci) {
@@ -156,8 +156,8 @@ public class GuiMixin {
 		return !sprite.equals(AIR_SPRITE) && !sprite.equals(AIR_BURSTING_SPRITE);
 	}
 
-	//?} else {
-	/*@Inject(method = "renderAirLevel", at = @At("HEAD"), cancellable = true)
+	*///?} else {
+	@Inject(method = "renderAirLevel", at = @At("HEAD"), cancellable = true)
 	private void alteration$renderAirBubbles(GuiGraphics g, CallbackInfo ci) {
 		if (!ModConfig.INSTANCE.renderEmptyBubbles && !ModConfig.INSTANCE.playUiBubblePop && !ModConfig.INSTANCE.playUiBubblePopOutside) {
 			return;
@@ -166,7 +166,7 @@ public class GuiMixin {
 		this.alteration$renderAirBubbles(g);
 		ci.cancel();
 	}
-	*///?}
+	//?}
 
 	@Unique
 	private void alteration$renderAirBubbles(GuiGraphics g) {
@@ -178,16 +178,16 @@ public class GuiMixin {
 
 		int i1 = g.guiWidth() / 2 + 91;
 		//? if !fabric {
-		//this.minecraft.getProfiler().push("air");
+		this.minecraft.getProfiler().push("air");
 		//?}
 		int i3 = player.getMaxAirSupply();
 		int j3 = Math.min(player.getAirSupply(), i3);
 
 		if (player.isEyeInFluid(FluidTags.WATER) || j3 < i3) {
 			//? fabric {
-			int j2 = g.guiHeight() - this.alteration$getRightHeight();
+			//int j2 = g.guiHeight() - this.alteration$getRightHeight();
 			 //?} else {
-			//int j2 = g.guiHeight() - this.rightHeight;
+			int j2 = g.guiHeight() - this.rightHeight;
 			//?}
 			int l3 = Mth.ceil((double) (j3 - 2) * 10.0F / i3);
 			int i4 = Mth.ceil((double) j3 * 10.0F / i3) - l3;
@@ -216,12 +216,12 @@ public class GuiMixin {
 			g.pose().popPose();
 
 			//? if !fabric {
-			//this.rightHeight += 10;
+			this.rightHeight += 10;
 			//?}
 		}
 
 		//? if !fabric {
-		//this.minecraft.getProfiler().pop();
+		this.minecraft.getProfiler().pop();
 		//?}
 	}
 

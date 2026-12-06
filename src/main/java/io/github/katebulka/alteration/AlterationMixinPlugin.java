@@ -10,9 +10,9 @@ import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 //? fabric {
-import net.fabricmc.loader.api.FabricLoader;
+//import net.fabricmc.loader.api.FabricLoader;
 //?} neoforge {
-//import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLLoader;
 //?} forge {
 //import net.minecraftforge.fml.loading.FMLLoader;
 //?}
@@ -20,17 +20,19 @@ import net.fabricmc.loader.api.FabricLoader;
 public class AlterationMixinPlugin implements IMixinConfigPlugin {
 	private static boolean isModLoaded(String modId) {
 		//? fabric {
-		return FabricLoader.getInstance().isModLoaded(modId);
+		//return FabricLoader.getInstance().isModLoaded(modId);
 		//?} else {
-		//return FMLLoader.getLoadingModList().getModFileById(modId) != null;
+		return FMLLoader.getLoadingModList().getModFileById(modId) != null;
 		//?}
 	}
 
 	private static final Map<String, BooleanSupplier> APPLY_MAP = Map.of(
-		"io.github.katebulka.alteration.mixin.sodium.SmoothLightPipelineMixin",     () -> isModLoaded("sodium"),
-		"io.github.katebulka.alteration.mixin.supplementaries.CandleHolderMixin", 	() -> isModLoaded("supplementaries"),
-		"io.github.katebulka.alteration.mixin.clayworks.DecoratedPotTrimMixin", 	() -> isModLoaded("clayworks"),
-		"io.github.katebulka.alteration.mixin.cnc.GunpowderBlockMixin", 			() -> isModLoaded("caverns_and_chasms")
+		"io.github.katebulka.alteration.mixin.sodium.BlockRendererMixin",     			() -> isModLoaded("sodium"),
+		"io.github.katebulka.alteration.mixin.supplementaries.CandleHolderBlockMixin", 	() -> isModLoaded("supplementaries"),
+		"io.github.katebulka.alteration.mixin.clayworks.DecoratedPotTrimMixin", 		() -> isModLoaded("clayworks"),
+		"io.github.katebulka.alteration.mixin.cnc.GunpowderBlockMixin", 				() -> isModLoaded("caverns_and_chasms"),
+			"io.github.katebulka.alteration.mixin.emi.ScreenSpaceMixin", 				() -> isModLoaded("emi"),
+			"io.github.katebulka.alteration.mixin.remi.REMIScreenSpaceMixin", 				() -> isModLoaded("remi")
 	);
 
 	@Override

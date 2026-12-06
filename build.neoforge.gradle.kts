@@ -42,6 +42,7 @@ neoForge {
 			ideName = "NeoForge Client (${stonecutter.current.version})"
 			programArgument("--username=Dev")
 			jvmArguments.addAll(devJvmArgs)
+			systemProperty("mixin.env.remapRefMap", "true")
 		}
 		register("server") {
 			server()
@@ -103,6 +104,11 @@ dependencies {
 	compileOnly("maven.modrinth:supplementaries-squared:1uYFhgHN")
 
 	compileOnly("maven.modrinth:accessories:dy9BbDEy")
+
+	compileOnly("maven.modrinth:emi:${property("emi_version")}")
+	compileOnly("maven.modrinth:reliable-emi:${property("remi_version")}")
+//
+//	implementation("maven.modrinth:reliable-emi:${property("remi_version")}")
 }
 
 tasks.named("createMinecraftArtifacts") {

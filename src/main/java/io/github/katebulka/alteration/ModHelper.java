@@ -22,11 +22,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.Nullable;
 
 //? fabric {
-import net.fabricmc.loader.api.FabricLoader;
+//import net.fabricmc.loader.api.FabricLoader;
 //?} neoforge {
-/*import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
-*///?} forge {
+//?} forge {
 /*import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.fml.loading.FMLPaths;
 *///?}
@@ -34,17 +34,17 @@ import net.minecraftforge.fml.loading.FMLPaths;
 public class ModHelper {
 	public static boolean isModLoaded(String modId) {
 		//? if fabric {
-		return FabricLoader.getInstance().isModLoaded(modId);
+		//return FabricLoader.getInstance().isModLoaded(modId);
 		 //?} else {
-		//return FMLLoader.getLoadingModList().getModFileById(modId) != null;
+		return FMLLoader.getLoadingModList().getModFileById(modId) != null;
 		//?}
 	}
 
 	public static Path getConfigDirectory() {
 		//? if fabric {
-		return FabricLoader.getInstance().getConfigDir();
+		//return FabricLoader.getInstance().getConfigDir();
 		 //?} else {
-		//return FMLPaths.CONFIGDIR.get();
+		return FMLPaths.CONFIGDIR.get();
 		//?}
 	}
 
@@ -106,6 +106,14 @@ public class ModHelper {
 		}
 
 		return d0;
+	}
+
+	public static int getCreativeRows() {
+		return ModConfig.INSTANCE.creativeInventoryRows - 5;
+	}
+
+	public static int getCreativeHeight() {
+		return getCreativeRows() * 18;
 	}
 
 	public static double getGravity(Entity self, double d0) {

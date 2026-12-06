@@ -1,7 +1,7 @@
 package io.github.katebulka.alteration.compat.yacl;
 
 //? fabric {
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
+/*import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import io.github.katebulka.alteration.ModConfig;
@@ -19,4 +19,4 @@ public class YACLCompat implements ModMenuApi {
 		return ModConfigScreen::createScreen;
 	}
 }
-//?}
+*///?}

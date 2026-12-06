@@ -1,7 +1,7 @@
 package io.github.katebulka.alteration.platform.neoforge;
 
 //? if neoforge {
-/*import io.github.katebulka.alteration.AlterationMod;
+import io.github.katebulka.alteration.AlterationMod;
 import io.github.katebulka.alteration.ModConfigScreen;
 import io.github.katebulka.alteration.ModHelper;
 import net.neoforged.api.distmarker.Dist;
@@ -18,4 +18,4 @@ public class NeoforgeClientEntrypoint {
 		}
 	}
 }
-*///?}
+//?}

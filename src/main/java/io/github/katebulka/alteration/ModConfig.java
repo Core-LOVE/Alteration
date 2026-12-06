@@ -73,6 +73,18 @@ public class ModConfig {
 		DISABLED
 	}
 
+	public enum CopperOxidize {
+		DEFAULT,
+		ONLY_NEXT_TO_WATER,
+		FASTER_TO_WATER
+	}
+
+	public enum BlackWhiteList {
+		DISABLED,
+		WHITELIST,
+		BLACKLIST,
+	}
+
 	//
 
 	@ConfigOption(key = "burst_door", category = "gameplay", group = "burst_door")
@@ -111,11 +123,11 @@ public class ModConfig {
 	@ConfigOption(key = "fire_immune_items", category = "gameplay", group = "qol")
 	public boolean fireImmuneItems = true;
 
-	@ConfigOption(key = "mixed_lights", category = "visual", group = "terraria_lighting")
-	public boolean mixedLights = false;
-
-	@ConfigOption(key = "flat_strength", category = "visual", min = 0f, max = 1f, group = "terraria_lighting")
-	public float flatStrength = 0.75f;
+//	@ConfigOption(key = "mixed_lights", category = "visual", group = "terraria_lighting")
+//	public boolean mixedLights = false;
+//
+//	@ConfigOption(key = "flat_strength", category = "visual", min = 0f, max = 1f, group = "terraria_lighting")
+//	public float flatStrength = 0.75f;
 
 	@ConfigOption(key = "render_empty_air", category = "visual", group = "oxygen_bar_backport")
 	public boolean renderEmptyBubbles = true;
@@ -252,6 +264,63 @@ public class ModConfig {
 	@ConfigOption(key = "accessories_slots", category = "integration")
 	public List<String> accessoriesSlots = new ArrayList<>(List.of());
 
+	@ConfigOption(key = "door_on_stairs", category = "gameplay", group = "qol")
+	public boolean doorOnStairs = true;
+
+	@ConfigOption(key = "lod_bias", category = "visual", group = "qol", min = -4F, max = 4F)
+	public float lodBias = 0.0F;
+
+	@ConfigOption(key = "item_shadows", category = "visual", group = "nostalgia")
+	public boolean itemShadows = true;
+
+	@ConfigOption(key = "block_items_flat", category = "visual", group = "nostalgia")
+	public boolean blockItemsFlat = false;
+
+	@ConfigOption(key = "classic_draw", category = "visual", group = "nostalgia")
+	public boolean classicDraw = false;
+
+	@ConfigOption(key = "rotating_items", category = "visual", group = "nostalgia")
+	public boolean rotatingItems = false;
+
+	@ConfigOption(key = "flat_held_items", category = "visual", group = "nostalgia")
+	public boolean flatHeldItems = false;
+
+	@ConfigOption(key = "retro_bobbing", category = "visual", group = "nostalgia")
+	public boolean retroBobbing = false;
+
+	@ConfigOption(key = "flat_items_list_mode", category = "visual", group = "nostalgia")
+	public BlackWhiteList flatItemListMode = BlackWhiteList.DISABLED;
+
+	@ConfigOption(key = "flat_items_list", category = "visual")
+	public List<String> flatItemList = new ArrayList<>(List.of());
+
+	@ConfigOption(key = "creative_inventory_rows", category = "visual", min = 3f, max = 12f, group = "nostalgia")
+	public int creativeInventoryRows = 5;
+
+	@ConfigOption(key = "creative_inventory_no_saved_hotbars", category = "visual", group = "nostalgia")
+	public boolean creativeInventoryNoSavedHotbars = false;
+
+	@ConfigOption(key = "copper_oxidize", category = "gameplay", group = "qol")
+	public CopperOxidize copperOxidize = CopperOxidize.FASTER_TO_WATER;
+
+	@ConfigOption(key = "bundle_jumble", category = "gameplay", group = "bundle")
+	public boolean bundlesJumble = true;
+
+	@ConfigOption(key = "bundle_refill_searches_hotbar", category = "gameplay", group = "bundle")
+	public boolean bundlesRefillSearchesHotbar = false;
+
+	@ConfigOption(key = "bundle_shift_drops_items", category = "gameplay", group = "bundle")
+	public boolean bundlesShiftDropItems = false;
+
+	@ConfigOption(key = "bundle_automatic_refill", category = "gameplay", group = "bundle")
+	public boolean bundlesAutomaticRefill = true;
+
+	@ConfigOption(key = "emi_redesign", category = "integration", group = "emi")
+	public boolean emiRedesign = true;
+
+//	@ConfigOption(key = "emi_title_text_color", category = "integration", group = "emi")
+//	public Color emiTitleTextColor = new Color(252, 252, 252);
+
 //	@ConfigOption(key = "gunpowder_interaction", category = "interaction")
 //	public enum gunpowderInteraction {
 //
@@ -273,6 +342,7 @@ public class ModConfig {
 					INSTANCE = new ModConfig();
 				}
 			} catch (Exception e) {
+				AlterationMod.LOGGER.error(e.getMessage());
 				INSTANCE = new ModConfig();
 				save();
 			}

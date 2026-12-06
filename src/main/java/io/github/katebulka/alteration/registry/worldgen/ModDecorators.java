@@ -1,16 +1,12 @@
-package io.github.katebulka.alteration.registry;
+package io.github.katebulka.alteration.registry.worldgen;
 
 import com.google.common.base.Suppliers;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import io.github.katebulka.alteration.AlterationMod;
+import io.github.katebulka.alteration.content.decorator.HangingVinesDecorator;
 import io.github.katebulka.alteration.content.decorator.PlaceOnGroundDecorator;
 import io.github.katebulka.alteration.mixin.accessor.TreeDecoratorTypeAccessor;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 
@@ -34,8 +30,8 @@ public class ModDecorators {
 		return supplier;
 	}
 
-	public static final Supplier<TreeDecoratorType<PlaceOnGroundDecorator>> PLACE_ON_GROUND =
-			register("place_on_ground", PlaceOnGroundDecorator.CODEC);
+	public static final Supplier<TreeDecoratorType<PlaceOnGroundDecorator>> PLACE_ON_GROUND = register("place_on_ground", PlaceOnGroundDecorator.CODEC);
+	public static final Supplier<TreeDecoratorType<HangingVinesDecorator>> HANGING_VINES = register("hanging_vines", HangingVinesDecorator.CODEC);
 
 	public static void initialize() {
 

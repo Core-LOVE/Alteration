@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.fabric;
 
 
 //? fabric {
-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
+/*import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import io.github.katebulka.alteration.AlterationMod;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
@@ -38,4 +38,4 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 	}
 
 }
-//?}
+*///?}

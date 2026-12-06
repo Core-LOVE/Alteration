@@ -2,7 +2,7 @@ package io.github.katebulka.alteration.platform.fabric;
 
 //? fabric {
 
-import io.github.katebulka.alteration.AlterationMod;
+/*import io.github.katebulka.alteration.AlterationMod;
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import net.fabricmc.api.ModInitializer;
 import io.github.katebulka.alteration.registry.ModRegistry;
@@ -17,4 +17,4 @@ public class FabricEntrypoint implements ModInitializer {
 		FabricEventSubscriber.registerEvents();
 	}
 }
-//?}
+*///?}

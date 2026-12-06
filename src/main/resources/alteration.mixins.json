@@ -14,6 +14,7 @@
     "accessor.AbstractContainerMenuAccessor",
     "accessor.SlotAccessor",
     "accessor.SlotWrapperAccessor",
+    "accessor.UseOnContextAccessor",
 
     "ItemEntityMixin",
     "BlockBehaviourMixin",
@@ -29,6 +30,10 @@
     "BonemealItemMixin",
     "InventoryMenuMixin",
     "CreativeModeInventoryScreenMixin",
+    "DoorBlockMixin",
+    "ChangeOverTimeBlockMixin",
+    "BundleItemMixin",
+    "ItemMixin",
 
     "cnc.GunpowderBlockMixin"
   ],
@@ -48,8 +53,15 @@
     "client.WaterMixin",
     "client.BiomeListMixin",
     "client.InventoryScreenMixin",
+    "client.TextureUtilMixin",
+    "client.ItemEntityRendererMixin",
+    "client.ItemModelGeneratorMixin",
+    "client.ItemPickerMenuMixin",
+    "client.CreativeModeInventoryScreenMixin",
+    "client.CreativeModeTabMixin",
 
-    "sodium.SmoothLightPipelineMixin",
+    "emi.ScreenSpaceMixin",
+    "remi.REMIScreenSpaceMixin",
 
     "clayworks.DecoratedPotTrimMixin",
     "supplementaries.CandleHolderBlockMixin"
